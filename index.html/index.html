@@ -11,12 +11,12 @@
 body{background:radial-gradient(900px 420px at 85% -5%,rgba(99,102,241,.28),transparent 65%),radial-gradient(700px 400px at 5% 105%,rgba(14,165,233,.2),transparent 65%),var(--bg);background-attachment:fixed}
 .hd{backdrop-filter:blur(12px)}
 .ver{color:#9fb0cc}
-.card{position:relative;overflow:hidden;border-radius:20px;padding:22px 10px 18px;min-height:156px;justify-content:center;color:#fff;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:0 12px 24px -14px var(--b)}
+.card{position:relative;overflow:hidden;border-radius:16px;padding:14px 8px 12px;min-height:108px;justify-content:center;color:#fff;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:0 12px 24px -14px var(--b)}
 .card:before{content:"";position:absolute;top:-40%;right:-30%;width:90%;height:90%;border-radius:50%;background:rgba(255,255,255,.14)}
-.card .ic{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:23px;background:rgba(255,255,255,.2);color:#fff;margin-bottom:13px;backdrop-filter:blur(2px)}
-.card b{position:relative;font-size:14.5px}
-.card small{position:relative;font-size:12px;color:rgba(255,255,255,.82);margin-top:3px;font-weight:500}
-.card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 20px 34px -12px var(--b)}
+.card .ic{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:rgba(255,255,255,.2);color:#fff;margin-bottom:8px;backdrop-filter:blur(2px)}
+.card b{position:relative;font-size:13px}
+.card small{position:relative;font-size:11px;color:rgba(255,255,255,.82);margin-top:2px;font-weight:500}
+.card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 20px 34px -12px var(--b)}
 .card:nth-child(1){--a:#6366f1;--b:#8b5cf6}.card:nth-child(2){--a:#0ea5e9;--b:#2563eb}.card:nth-child(3){--a:#14b8a6;--b:#0891b2}
 .card:nth-child(4){--a:#f97316;--b:#ef4444}.card:nth-child(5){--a:#f59e0b;--b:#ea580c}.card:nth-child(6){--a:#ec4899;--b:#e11d48}
 .card:nth-child(7){--a:#8b5cf6;--b:#6366f1}.card:nth-child(8){--a:#38bdf8;--b:#6366f1}.card:nth-child(9){--a:#22c55e;--b:#0d9488}
@@ -39,7 +39,7 @@ body{font-family:'Cairo',sans-serif;min-height:100vh;color:var(--ink);background
 .back:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .ver{font-size:12px;font-weight:600;color:var(--sub);display:flex;align-items:center;gap:7px;padding:0 6px}
 .ver i{color:#f4b740}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:680px;margin:0 auto}
 .card{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;text-decoration:none;transition:transform .22s,box-shadow .22s,border-color .22s}
 .card b{font-weight:800;line-height:1.45}
 .card:focus-visible{outline:3px solid #f4b740;outline-offset:3px}
@@ -53,8 +53,8 @@ body{font-family:'Cairo',sans-serif;min-height:100vh;color:var(--ink);background
 .note strong{display:block;font-size:15px;margin-bottom:4px}
 .note p{font-size:13.5px;line-height:1.8;color:var(--mu)}
 .frame{width:100%;height:calc(100vh - 150px);min-height:520px;border:1px solid var(--ln);border-radius:18px;background:#fff}
-@media(max-width:1180px){.grid{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:760px){.wrap{padding:12px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.notes{grid-template-columns:1fr}.hd{padding:12px 16px}.lg h1{font-size:17px}.back{padding:0 14px;font-size:13px}}
+@media(max-width:1180px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.wrap{padding:12px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card:last-child{grid-column:1/-1}.notes{grid-template-columns:1fr}.hd{padding:12px 16px}.lg h1{font-size:17px}.back{padding:0 14px;font-size:13px}}
 
 .fs{display:none;background:rgba(255,255,255,.12);color:#fff}
 body.view .fs{display:flex}
@@ -87,18 +87,13 @@ body.view .frame{height:100%;min-height:0;border-radius:16px}
 <template id="homeTpl">
   <div class="grid">
 <a class="card" data-page="sms.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-comment-dots"></i></span><b>SMS</b><small>إرسال رسائل</small></a>
-<a class="card" data-page="model-serial.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-barcode"></i></span><b>الموديل والسريال</b><small>بحث متقدم</small></a>
-<a class="card" data-page="visit-fees.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-money-bill-wave"></i></span><b>رسوم الزيارة</b><small>الأسعار والتكاليف</small></a>
-<a class="card" data-page="faults.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-exclamation-triangle"></i></span><b>اختيار الأعطال</b><small>تشخيص دقيق</small></a>
-<a class="card" data-page="electric-heater.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-fire"></i></span><b>سخان كهرباء</b><small>استبدال وإصلاح</small></a>
-<a class="card" data-page="misuse.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-ban"></i></span><b>سوء الاستخدام</b><small>سياسات الضمان</small></a>
-<a class="card" data-page="Hande -UNsales-compalin.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-clipboard-list"></i></span><b>Handling &amp; UN Sales</b><small>متابعة الشكاوى</small></a>
-<a class="card" data-page="fridges.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-snowflake"></i></span><b>حجز الثلاجات</b><small>Troubleshooting</small></a>
-<a class="card" data-page="spare-parts.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-cogs"></i></span><b>فروع قطع الغيار</b><small>توفير القطع</small></a>
-<a class="card" data-page="service-centers.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-building"></i></span><b>مراكز الخدمة</b><small>المعتمدة</small></a>
-<a class="card" data-page="3cx-odoo.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-headset"></i></span><b>3CX &amp; Odoo</b><small>روابط النظام</small></a>
 <a class="card" data-page="whatsapp-scripts.html" role="button" tabindex="0"><span class="ic"><i class="fab fa-whatsapp"></i></span><b>WhatsApp Scripts</b><small>نصوص جاهزة</small></a>
 <a class="card" data-page="unionair-script.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-phone-volume"></i></span><b>Call-script Unionaire</b><small>سكريبت المكالمات</small></a>
+<a class="card" data-page="visit-fees.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-money-bill-wave"></i></span><b>رسوم الزيارة</b><small>الأسعار والتكاليف</small></a>
+<a class="card" data-page="spare-parts.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-cogs"></i></span><b>فروع قطع الغيار</b><small>توفير القطع</small></a>
+<a class="card" data-page="service-centers.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-building"></i></span><b>مراكز الخدمة</b><small>المعتمدة</small></a>
+<a class="card" data-page="Hande -UNsales-compalin.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-clipboard-list"></i></span><b>Handling &amp; UN Sales</b><small>متابعة الشكاوى</small></a>
+<a class="card" data-page="3cx-odoo.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-headset"></i></span><b>3CX &amp; Odoo</b><small>روابط النظام</small></a>
 <a class="card" data-page="employee-guidelines.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-info-circle"></i></span><b>تعليمات هامة للكول سنتر</b><small>إرشادات الموظفين</small></a>
   </div>
   <section class="sec"><h2>توجيهات وإرشادات للموظفين</h2>
