@@ -209,6 +209,19 @@
             min-height: 26px;
         }
 
+        .ws-cat {
+            color: #fde047 !important;
+            text-decoration: underline !important;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+            cursor: pointer;
+            font-weight: 800;
+            padding: 0 2px;
+            border-radius: 4px;
+        }
+        .ws-cat:hover { background: rgba(253,224,71,.15); }
+        .ws-cat.ws-copied { color: #86efac !important; text-decoration-style: dotted !important; }
+
         .fee-box {
             background: #2e2010;
             border: 1px solid #f4970c;
@@ -418,6 +431,8 @@
 #ugt-guide .gm-note{margin-top:10px;font-size:13px;font-weight:700;color:#ffd27a;background:#2e2010;border:1px solid #f4970c;border-radius:8px;padding:8px 12px;line-height:1.8}
 #ugt-guide .gm-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #2c313f;flex-wrap:wrap}
 #ugt-guide .gm-row:last-child{border-bottom:none}
+#ugt-guide .gm-grp{font-size:13px;font-weight:800;color:#fbbf24;background:rgba(251,191,36,.1);border-right:3px solid #fbbf24;padding:5px 10px;margin:12px 0 2px;border-radius:4px}
+#ugt-guide .gm-grp:first-child{margin-top:0}
 #ugt-guide .gm-code{direction:ltr;unicode-bidi:isolate;font-weight:800;font-size:15px;color:#fff;min-width:200px}
 #ugt-guide .gm-desc{font-weight:700;color:#e2e8f0;font-size:14px}
 #ugt-guide .gm-tag{background:rgba(239,71,64,.18);color:#ff8a80;font-size:12px;font-weight:700;padding:2px 10px;border-radius:30px}
@@ -3448,7 +3463,7 @@ select option{font-size:15.5px !important}
             var feeNote = (txt === 'ضمان السنه الاولي' || txt === 'ضمان بعد السنه الاولي شامل')
                 ? 'لا يتم تحصيل رسوم زيارة إلا في حالات سوء الاستخدام'
                 : 'يتم إبلاغ العميل برسوم الزيارة';
-            $('#warrantyStatusDisplay').text(txt + ' / ' + feeNote);
+            $('#warrantyStatusDisplay').html('<span class="ws-cat" role="button" tabindex="0" title="اضغط للنسخ" data-copy="' + txt + '">' + txt + '</span> / ' + feeNote);
             if (txt === 'خارج الضمان') {
                 $('#warrantyStatusDisplay').css({'background':'#2f1416','color':'#ff8a80','border-color':'#ef4740'});
             } else {
@@ -3459,6 +3474,28 @@ select option{font-size:15.5px !important}
             $('#warrantyStatusDisplay').css({'background':'var(--input-bg-readonly)','color':'#3a4a5e','border-color':'var(--border)'});
         }
     }
+
+    function ugtCopyText(text, done) {
+        function fallback() {
+            var a = document.createElement('textarea');
+            a.value = text; a.style.position = 'fixed'; a.style.opacity = '0';
+            document.body.appendChild(a); a.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(a); done();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+        } else { fallback(); }
+    }
+    $(document).on('click keydown', '.ws-cat', function (ev) {
+        if (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ') return;
+        ev.preventDefault();
+        var el = this, txt = el.getAttribute('data-copy');
+        ugtCopyText(txt, function () {
+            el.classList.add('ws-copied'); el.textContent = '✓ تم النسخ';
+            setTimeout(function () { el.classList.remove('ws-copied'); el.textContent = txt; }, 1100);
+        });
+    });
 
     function updateFeeDisplay() {
         var txt = $('#serviceCost').val();
@@ -4497,7 +4534,7 @@ select option{font-size:15.5px !important}
 (function(){
 const IN="صيانة داخل المركز";
 const S=[
- [1,"التكيف",["S-00000"],[["ARTI012HR5NW0FR","1.5 حصان"],["ARTI018CR50S0FR","2.25 حصان"],["ARTI024CR50LDFR","3 حصان"],["ARTI030HV50NCFR","4 حصان"],["ARTI036CR50NBFR","5 حصان"]]],
+ [1,"التكيف",["S-00000"],[["INV-ARTI012CY50XFR-SG-SER","1.5 حصان - بارد فقط",0,"تكييفات انفرتر (جديدة)"],["INV-ARTI015CY50XFR-SG-SER","1.75 حصان - بارد فقط",0,"تكييفات انفرتر (جديدة)"],["INV-ARTI015HY50XWFR-SG-SER","1.75 حصان - بارد / ساخن",0,"تكييفات انفرتر (جديدة)"],["INV-ARTI020CY50XFR-SG-SER","2.75 حصان - بارد فقط",0,"تكييفات انفرتر (جديدة)"],["INV-ARTI020HY50XWFR-SG-SER","2.75 حصان - بارد / ساخن",0,"تكييفات انفرتر (جديدة)"],["INV-ARTI026CY50XFR-SG-SER","3.5 حصان - بارد فقط",0,"تكييفات انفرتر (جديدة)"],["INV-ARTI026HY50XWFR-SG-SER","3.5 حصان - بارد / ساخن",0,"تكييفات انفرتر (جديدة)"],["ARTI012HR5NW0FR","1.5 حصان",0,"تكييفات عادية (قديمة)"],["ARTI018CR50S0FR","2.25 حصان",0,"تكييفات عادية (قديمة)"],["ARTI024CR50LDFR","3 حصان",0,"تكييفات عادية (قديمة)"],["ARTI030HV50NCFR","4 حصان",0,"تكييفات عادية (قديمة)"],["ARTI036CR50NBFR","5 حصان",0,"تكييفات عادية (قديمة)"]]],
  [2,"الثلاجة",["R-00000","RV-00000","Y-00000"],[["UR-370WGNA-C10","No Frost"],["RD-320VM-C2H","D Frost"],["URN-400DLBG1A-DTH","Dual Cooling"],["URN-700CEPBLG1A-DXHRBXLS","ثلاجة كومبي"],["RS-090BV1-DH","مني بار"]]],
  [3,"الغسالة",["U-000000","MW-00000","10WT0000","13WT00000","8WT00000"],[["UW130TPL-A2SL","غسالة فوق اتوماتيك"],["UW105T","غسالة عادية"]]],
  [4,"البوتجاز",["G-00000","K-00000","SF-0000","Y-00000"],[["C6090SS-AC-443","بوتجاز 5 شعلة"],["C6060SS-AC-447","بوتجاز 4 شعلة"]]],
@@ -4565,8 +4602,12 @@ function renderModels(pv){
   var d=modelsFor(pv);
   if(!d){box.innerHTML='<div class="gp-empty">مفيش بيانات موديلات مسجلة للمنتج ده.</div>';return;}
   var chips=d.row[2].map(function(s){return '<span class="gm-serial">'+esc(s)+'</span>';}).join('');
+  var lastG=null;
   var rows=d.models.map(function(m){
-    return '<div class="gm-row"><span class="gm-code">'+esc(m[0])+'</span>'+
+    var gh='';
+    if(m[3]&&m[3]!==lastG){gh='<div class="gm-grp">'+esc(m[3])+'</div>';}
+    lastG=m[3]||null;
+    return gh+'<div class="gm-row"><span class="gm-code">'+esc(m[0])+'</span>'+
       '<button type="button" class="gp-cpy" data-c="'+esc(m[0])+'" aria-label="نسخ '+esc(m[0])+'">'+ICON+'<span>نسخ</span></button>'+
       (m[1]?'<span class="gm-desc">'+esc(m[1])+'</span>':'')+
       (m[2]?'<span class="gm-tag">'+esc(IN)+'</span>':'')+'</div>';
