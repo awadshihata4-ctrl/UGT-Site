@@ -3,17 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <title>مراكز الخدمة</title>
-
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* نفس ألوان لوحة UGT: خلفية كحلية سوداء + لوحات داكنة + ذهبي للتمييز */
   --bg:#090e1a; --panel:#111827; --panel-2:#0d1424; --line:#1f2b40;
   --ink:#f3f6fb; --muted:#8e9db4;
-  --accent:#f6b93b; --accent-d:#e2a22a; --on-accent:#1b1405;
+  --accent:#f6b93b; --on-accent:#1b1405;
   --blue:linear-gradient(135deg,#4c8dff,#2f63e0);
   --orange:linear-gradient(135deg,#ff9a3c,#f0601f);
   --teal:linear-gradient(135deg,#1fc7b0,#0e9a8a);
@@ -24,7 +22,8 @@
 body{
   margin:0; padding:26px 20px 40px;
   font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;
-  background:var(--bg); color:var(--ink); line-height:1.6;
+  background:radial-gradient(1200px 500px at 85% -10%, rgba(47,99,224,.14), transparent 60%), var(--bg);
+  color:var(--ink); line-height:1.6;
 }
 .page{max-width:1280px; margin:0 auto}
 
@@ -32,140 +31,206 @@ body{
 .head{
   display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
   background:var(--panel); border:1px solid var(--line); border-radius:20px;
-  padding:16px 22px; margin-bottom:20px; box-shadow:var(--shadow);
+  padding:16px 22px; margin-bottom:16px; box-shadow:var(--shadow);
 }
 .brand{display:flex; align-items:center; gap:14px}
-.logo{
-  width:50px; height:50px; border-radius:14px; background:var(--blue);
-  display:grid; place-items:center; font-size:24px; box-shadow:0 6px 18px rgba(47,99,224,.35);
-}
-h2{margin:0; font-size:22px; font-weight:700; line-height:1.3}
+.logo{width:50px; height:50px; border-radius:14px; background:var(--blue); display:grid; place-items:center; font-size:24px; box-shadow:0 6px 18px rgba(47,99,224,.35)}
+h1{margin:0; font-size:22px; font-weight:700; line-height:1.3}
 .sub{color:var(--accent); font-size:13px}
-.head-end{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
-.count{color:var(--accent); font-size:13px; font-weight:600}
+.stats{display:flex; gap:10px; flex-wrap:wrap}
+.stat{background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:6px 16px; text-align:center; min-width:84px}
+.stat b{display:block; font-size:20px; line-height:1.3}
+.stat span{font-size:12px; color:var(--muted)}
+.stat.ut b{color:#6ea2ff} .stat.tv b{color:#ff9a3c} .stat.all b{color:var(--accent)}
 
 /* التحكم */
 .controls{
-  display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+  display:flex; gap:10px; flex-wrap:wrap; align-items:center;
   background:var(--panel); border:1px solid var(--line); border-radius:16px;
-  padding:14px; margin-bottom:16px;
+  padding:12px; margin-bottom:14px;
 }
 select,button,input{font-family:inherit; font-size:14px}
-select{
-  min-width:180px; padding:10px 12px; border-radius:12px;
-  border:1px solid var(--line); background:var(--panel-2); color:var(--ink);
+select,.search{
+  padding:10px 12px; border-radius:12px; border:1px solid var(--line);
+  background:var(--panel-2); color:var(--ink);
 }
-select:hover,select:focus{border-color:var(--accent)}
+select{min-width:170px}
+.search{flex:1 1 240px; min-width:0}
+.search::placeholder{color:var(--muted)}
+select:hover,select:focus,.search:focus{border-color:var(--accent); outline:none}
 select option{background:var(--panel); color:var(--ink)}
 :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
 
 button{cursor:pointer; border:none; border-radius:12px; font-weight:700; transition:filter .15s, transform .1s}
 button:hover{filter:brightness(1.1)}
 button:active{transform:scale(.97)}
-.add{margin-inline-start:auto; padding:10px 20px; background:var(--accent); color:var(--on-accent)}
+.add{padding:10px 20px; background:var(--accent); color:var(--on-accent)}
+.reset{padding:10px 14px; background:transparent; color:var(--muted); border:1px solid var(--line)}
 
 /* الجدول */
 .table-wrap{
   background:var(--panel); border:1px solid var(--line); border-radius:18px;
   border-inline-start:4px solid var(--accent);
-  box-shadow:var(--shadow); overflow:auto; max-height:70vh;
+  box-shadow:var(--shadow); overflow:auto; max-height:68vh;
 }
-table{width:100%; border-collapse:separate; border-spacing:0; min-width:860px}
-th,td{padding:13px 14px; text-align:right; border-bottom:1px solid var(--line); font-size:14px}
-th{
-  position:sticky; top:0; z-index:1;
-  background:var(--panel-2); color:var(--accent);
-  font-weight:700; font-size:13px; white-space:nowrap;
-}
+table{width:100%; border-collapse:separate; border-spacing:0; min-width:900px}
+th,td{padding:12px 14px; text-align:right; border-bottom:1px solid var(--line); font-size:14px; vertical-align:middle}
+th{position:sticky; top:0; z-index:1; background:var(--panel-2); color:var(--accent); font-weight:700; font-size:13px; white-space:nowrap}
 tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
 tbody tr:hover{background:rgba(246,185,59,.07)}
 tbody tr:last-child td{border-bottom:none}
-td.name{font-weight:700}
-td.addr{color:var(--muted); min-width:240px}
-td.phone{direction:ltr; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+td.name{font-weight:700; min-width:170px}
+td.addr{color:var(--muted); min-width:260px}
+td.phone{min-width:150px}
 td.actions{white-space:nowrap}
+mark{background:rgba(246,185,59,.28); color:inherit; border-radius:4px; padding:0 2px}
+
+.phones{display:flex; flex-direction:column; gap:4px; align-items:flex-start}
+.phones a{
+  direction:ltr; unicode-bidi:plaintext; color:var(--ink); text-decoration:none;
+  font-variant-numeric:tabular-nums; letter-spacing:.2px;
+  padding:1px 10px; border-radius:999px; background:var(--panel-2); border:1px solid var(--line);
+}
+.phones a:hover{border-color:var(--accent); color:var(--accent)}
 
 .badge{display:inline-block; padding:2px 14px; border-radius:999px; font-size:12px; font-weight:700; color:#fff}
-.badge.UT{background:var(--blue)}
-.badge.TV{background:var(--orange)}
+.badge.UT{background:var(--blue)} .badge.TV{background:var(--orange)}
 
 .action-btn{padding:5px 14px; font-size:12px; margin-inline-end:6px; color:#fff}
-.copy{background:var(--teal)}
-.delete{background:var(--rose)}
+.copy{background:var(--teal)} .delete{background:var(--rose)}
 
 .empty{padding:40px; text-align:center; color:var(--muted)}
+.foot{margin-top:10px; color:var(--muted); font-size:12px; text-align:center}
 
 .toast{
   position:fixed; bottom:24px; left:50%; transform:translate(-50%,20px);
   background:var(--accent); color:var(--on-accent); padding:10px 22px; border-radius:999px;
-  font-size:14px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;
+  font-size:14px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:20;
 }
 .toast.show{opacity:1; transform:translate(-50%,0)}
 
-@media (max-width:600px){
+/* نافذة الإضافة */
+dialog{
+  border:1px solid var(--line); border-radius:18px; background:var(--panel); color:var(--ink);
+  padding:0; width:min(520px,92vw); box-shadow:var(--shadow);
+}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog form{padding:20px; display:grid; gap:12px}
+dialog h3{margin:0 0 4px; font-size:18px}
+dialog label{display:grid; gap:4px; font-size:13px; color:var(--muted)}
+dialog input,dialog select{width:100%; min-width:0}
+dialog .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+dialog .btns{display:flex; gap:10px; justify-content:flex-end; margin-top:4px}
+dialog .btns .ok{background:var(--accent); color:var(--on-accent); padding:10px 22px}
+dialog .btns .no{background:var(--panel-2); color:var(--ink); border:1px solid var(--line); padding:10px 18px}
+dialog .err{color:#ff7a9a; font-size:13px; min-height:1.2em}
+
+/* موبايل: كروت بدل الجدول */
+@media (max-width:760px){
   body{padding:14px 10px 32px}
   .head{padding:14px}
   select{flex:1 1 140px; min-width:0}
-  .add{flex:1 1 100%; margin:0}
+  .add{flex:1 1 100%}
+  .table-wrap{max-height:none; border-inline-start:1px solid var(--line); background:transparent; border:none; box-shadow:none; overflow:visible}
+  table,tbody,tr,td{display:block; min-width:0; width:100%}
+  thead{display:none}
+  tbody tr{
+    background:var(--panel)!important; border:1px solid var(--line); border-inline-start:4px solid var(--accent);
+    border-radius:16px; margin-bottom:12px; padding:10px 14px;
+  }
+  td{border:none; padding:5px 0; display:flex; gap:10px; align-items:flex-start}
+  td::before{content:attr(data-label); flex:0 0 74px; color:var(--accent); font-size:12px; font-weight:700; padding-top:2px}
+  td.actions{padding-top:10px}
+  td.actions::before{display:none}
+  td.empty{display:block}
+  td.empty::before{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 
 <body>
-
 <div class="page">
 
-<div class="head">
-    <div class="brand">
-        <div class="logo">🏢</div>
-        <div>
-            <h2>مراكز الخدمة</h2>
-            <div class="sub">المراكز المعتمدة | بحث وتصفية سريعة</div>
-        </div>
+<header class="head">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🏢</div>
+    <div>
+      <h1>مراكز الخدمة</h1>
+      <div class="sub">المراكز المعتمدة | بحث وتصفية سريعة</div>
     </div>
-    <div class="head-end">
-        <span class="count" id="count"></span>
-    </div>
-</div>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat all"><b id="sAll">0</b><span>إجمالي</span></div>
+    <div class="stat ut"><b id="sUT">0</b><span>UT</span></div>
+    <div class="stat tv"><b id="sTV">0</b><span>TV</span></div>
+  </div>
+</header>
 
 <div class="controls">
-    <select id="filterGov">
-        <option value="">كل المحافظات</option>
-    </select>
-
-    <select id="filterType">
-        <option value="">كل الأنواع</option>
-    </select>
-
-    <button class="add" onclick="addCenter()">+ إضافة مركز</button>
+  <select id="filterGov" aria-label="المحافظة"><option value="">كل المحافظات</option></select>
+  <select id="filterType" aria-label="نوع المنتج">
+    <option value="">كل الأنواع</option>
+    <option value="UT">UT</option>
+    <option value="TV">TV</option>
+  </select>
+  <input class="search" id="q" type="search" placeholder="🔍 ابحث بالاسم أو العنوان أو التليفون أو المنطقة…" aria-label="بحث">
+  <button class="reset" id="reset" type="button">مسح الفلاتر</button>
+  <button class="add" id="addBtn" type="button">+ إضافة مركز</button>
 </div>
 
 <div class="table-wrap">
 <table>
 <thead>
 <tr>
-    <th>نوع المنتج</th>
-    <th>المحافظة</th>
-    <th>المنطقة</th>
-    <th>العنوان</th>
-    <th>التليفون</th>
-    <th>اسم المركز</th>
-    <th>إجراءات</th>
+  <th>نوع المنتج</th>
+  <th>المحافظة</th>
+  <th>المنطقة</th>
+  <th>العنوان</th>
+  <th>التليفون</th>
+  <th>اسم المركز</th>
+  <th>إجراءات</th>
 </tr>
 </thead>
 <tbody id="tableBody"></tbody>
 </table>
 </div>
+<div class="foot" id="count"></div>
 
 </div>
+
+<dialog id="dlg">
+  <form method="dialog" id="addForm">
+    <h3>إضافة مركز جديد</h3>
+    <div class="row2">
+      <label>نوع المنتج
+        <select id="fType"><option>UT</option><option>TV</option></select>
+      </label>
+      <label>المحافظة <input id="fGov" required></label>
+    </div>
+    <div class="row2">
+      <label>المنطقة <input id="fArea" required></label>
+      <label>اسم المركز <input id="fName" required></label>
+    </div>
+    <label>العنوان <input id="fAddr" required></label>
+    <label>التليفون (لو أكتر من رقم افصل بينهم بـ -) <input id="fPhone" inputmode="tel" required></label>
+    <label>الباسورد <input id="fPass" type="password" required autocomplete="off"></label>
+    <div class="err" id="fErr"></div>
+    <div class="btns">
+      <button type="button" class="no" id="fCancel">إلغاء</button>
+      <button type="submit" class="ok">حفظ</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+const PASS = "2811";
 
 // ================== DATA ==================
-const raw = `
-UT	الاسكندرية	المندرة	شارع 22 من شارع 45 ع8	1227926546	مركز فرج	UT_مركز فرج
+const raw = `UT	الاسكندرية	المندرة	شارع 22 من شارع 45 ع8	1227926546	مركز فرج	UT_مركز فرج
 UT	الاسكندرية	سيدي جابر	34شارع سيدي جابر أمام محطة ترام كليوباترا الصغرى – ترام 1	-1271111655	مركز سيتى العشري	UT_مركز مؤسسة سيتى
 UT	البحيرة	حوش عيسى	بجوار مركز الشرطة	1003313801	مركز سوبر كوول	UT_مركز سوبر كوول
 UT	البحيرة	ابو حمص	بجوار كوبرى ابو حمص الزراعى - قرية الجرادات	1069868644	مركز خالد ابراهيم	UT_مركز خالد ابراهيم
@@ -177,10 +242,10 @@ TV	البحيرة	كوم حمادة / دمنهور	شارع مركز الشرط�
 TV	البحيرة	كفر الدوار	برج طوبه سينما امير سابقا	1223506139	مركز هاى تك الكترونيك	TV_Internal_مركز هاى تك الكترونيك
 TV	البحيرة	ابو المطامير	شارع مصطفى كامل ابو المطامير مكتوب على المركز خدمه الامل	1092180401-01006039195-01145503061	مركز محمد نبيل	TV_Internal_مركز محمد نبيل
 TV	الاسكندرية	ابو قير/ ميامي	28شارع اللواء حسن كامل - ميامى / الفرع الاخر -14شارع على ابن على طالب -ابو قير	1222620784	مركز تكنولوجى للالكترونيات	TV_Internal_مركز تكنولوجى للالكترونيات
-TV	الاسكندرية	غبريال	65 ش مؤنس / متفرع من ميدان غبريال / خلف مسجد الملك فيصل	01220607503-01050146118"	مركز ايجي تك	TV_Internal_مركز ايجي تك
-TV	الاسكندرية	سموحه	17 مدينه اسيد / جرين بلازا / سموحه	01006969381-01050146119"	مركز ايجي تك	TV_Internal_مركز ايجي تك
+TV	الاسكندرية	غبريال	65 ش مؤنس / متفرع من ميدان غبريال / خلف مسجد الملك فيصل	01220607503-01050146118	مركز ايجي تك	TV_Internal_مركز ايجي تك
+TV	الاسكندرية	سموحه	17 مدينه اسيد / جرين بلازا / سموحه	01006969381-01050146119	مركز ايجي تك	TV_Internal_مركز ايجي تك
 TV	الاسكندرية	العجمى الهانوفيل	العجمى الهانوفيل امام مدرسه محمد نجيب شارع صيدليه البيسى	1220157193	مركز العلا للصيانة	TV_Internal_مركز العلا للصيانة
-UT	الاسكندرية	ميامى	94شارع فاروق عبد الوهاب - ميامى	01271279050 - 01021912944	محمد عرفه احمد بصرى 	متوقف حاليا
+UT	الاسكندرية	ميامى	94شارع فاروق عبد الوهاب - ميامى	01271279050 - 01021912944	محمد عرفه احمد بصرى	متوقف حاليا
 UT	الجيزة	البدرشين	البدرشين - بجوار مصنع صديق ومدارس مصر العليا	1114142518	مركز مؤسسة ديجيتال	UT_مركز مؤسسة ديجيتال
 UT	الجيزة	الهرم	المريوطية - اللبينى - ش عباد الرحمن	1140077660	مركز مالك	UT_مركز مالك
 TV	الجيزة	الجيزة	6شارع سيد احمد متفرع من شارع الوفاء والامل الليبنى هرم	01015601912--01005809079	مركز توب تك	TV_Internal_مركز توب تك
@@ -194,12 +259,12 @@ UT	القاهرة	الصف	11ش المعهد الدينى – مركز الصف 
 UT	الغربية	طنطا	الغربيه - طنطا - قحافه الكورنيش كوبرى الغفران	01099997198 - 01026666966	مركز مصطفي عبد الغفار	UT_مركز مصطفي عبد الغفار
 TV	المنوفية	الباجور	- ش الجيش - امام النصب التذكارى - بجوار بنك الاسكندرية	1095786869	مركز طارق الجيوشى	TV_Internal_مركز طارق الجيوشى
 UT	الغربية	طنطا	.الغربية. طنطا.ش الشيخه صباح من ش الجيش ش البحر سابقا	1008811392	مركز دلتا كول	UT_مركز دلتا كول
-TV	كفر الشيخ	دسوق	"دسوق ش العدوى متفرع من شارع الغفران بجوار جزارة عباده	1029090952	مركز الامل	TV_Internal_مركز الامل
+TV	كفر الشيخ	دسوق	دسوق ش العدوى متفرع من شارع الغفران بجوار جزارة عباده	1029090952	مركز الامل	TV_Internal_مركز الامل
 UT	الشرقية	الابراهيمة	مدينة كفر صقر او طريق ابو كبير	1010583985	مركز حمزه	UT_مركز حمزه
 TV	الدقهلية	السنبلاوين	السنبلاوين - شارع البنك الاهلى بجوار النيابه الادارية	0504685525-01000228835	مركز احمد عبد المقصود	TV_Internal_مركز احمد عبد المقصود
 TV	كفر الشيخ	كفر شيخ	عنوانه فى كفر الشيخ ///فوه - شارع البحر عماره الفحار ام عباره الافراح المحروسه	01093330850 - 01222874127	مركز احمد الصاوي	TV_مركز احمد الصاوي_كفر الشيخ
 TV	الشرقية	بلبيس	جلفينا 3 بلبيس بجوار شركة سيكم	1206007671	مركز مهندس الشرقية	TV_Internal_مركز مهندس
-UT	البحر الاحمر	الغردقة	    الدهار- الغردقه خلف السنترال العمومى 	01207448038-01090551771	مركز ماريو ناصر ابراهيم غالى-مركز خدمة	مركز ماريو
+UT	البحر الاحمر	الغردقة	الدهار- الغردقه خلف السنترال العمومى	01207448038-01090551771	مركز ماريو ناصر ابراهيم غالى-مركز خدمة	مركز ماريو
 TV	القليوبية	شبرا الخيمه - بيجام	شارع الخمسين بيجام امام كشرى العسكرى	1113034388	مركز كريستال اير	TV_Internal_مركز كريستال اير
 TV	الغربية	كفر الزيات	كفر الزيات - شارع الجلاء بجوار صيدليه الجلاء	1003839008	مركز ساره ستار - احمد النواجي	TV_Internal_مركز ساره ستار
 TV	الشرقية	أبو حماد	أبو حماد.خلف معرض العروسه حى المغازى	1227044017	مركز جمعه	TV_Internal_مركز جمعه_الشرقية
@@ -214,13 +279,13 @@ UT	الدقهلية	شربين	طريق كفر الغاب امام بنزينة 
 UT	دمياط	دمياط	دمياط قرية كفر العرب بجوار مجمع المدارس على الطريق العام	01150641461 - 01021539077	مركز الخلود - عبده فريد	UT_مركز عبده فريد
 UT	دمياط	دمياط	دمياط السنانيه بجوار شركه فودافون	1007368326	مركز اكسبريس لصيانه الاجهزه المنزليه	UT_مركز اكسبريس
 UT	الغربية	طنطا	برج كيلو باترا تقسيم الشرقية للدخان من حافظ وهبى	1121828381	مركز ابو حسن لصيانة الاجهزة المنزلية	UT_مركز ابو حسن
-UT	المنوفية	قوسنا	قوسنا شارع المعهد بجوار اسواق الحمد	1118764170	مركز حسام حسن	UT_مركز حسام حسن 
+UT	المنوفية	قوسنا	قوسنا شارع المعهد بجوار اسواق الحمد	1118764170	مركز حسام حسن	UT_مركز حسام حسن
 UT	كفر الشيخ	الحامول	ش عمر ابن الخطاب الحامول	1028948728	مركز حاتم عبد الحكيم	UT_مركز حاتم عبد الحكيم
 UT	الشرقية	ابو كبير	طريق السيد عبده نصر الدائرى	01010295555	مركز النور	UT_مركز النور
 TV	دمياط	فارسكور-	خلف الساحه الشعبية - ش بن سينا	1283916868	مركز جبر	TV_Internal_مركز جبر
 UT	الدقهلية	المنزله	الدقهليه - المنزله شارع ارض صقر بجوار جزاره الكابتن	1229762331	على حبيب على سلامه	UT_مركز علي حبيب
-UT	كفر الشيخ	دسوق	"دسوق ش العدوى متفرع من شارع الغفران بجوار جزارة عباده	1029090952	مركز الامل	TV_Internal_مركز الامل
-TV	الدقهلية	ميت غمر	"ميت غمر - شارع صادق أمام مستشفى جلالة	1279060103	مركز الصفوة الدقهلية	TV_Internal_مركز الصفوة الدقهلية
+UT	كفر الشيخ	دسوق	دسوق ش العدوى متفرع من شارع الغفران بجوار جزارة عباده	1029090952	مركز الامل	TV_Internal_مركز الامل
+TV	الدقهلية	ميت غمر	ميت غمر - شارع صادق أمام مستشفى جلالة	1279060103	مركز الصفوة الدقهلية	TV_Internal_مركز الصفوة الدقهلية
 UT	البحيرة	ابو حمص	البحيره - ابو حمص - طلمبات برسيق بجوار كوبرى دياب	01288022047 - 01554423528	السيد محمود يوسف - النمر	متوقف حاليا
 UT	اسيوط	اسيوط	منفلوط  حي السلام خلف المطافي	1018998913	مركز محمد بدر فرغلى	UT_مركز الحمزاوى
 UT	المنيا	ملوى	ملوى شرق المحطة بجوار البنزمية	1158422964	مركز عبد  الحميد  عاطف	UT_مركز عبدالحميد عاطف_المنيا
@@ -231,7 +296,6 @@ UT	الاقصر	الاقصر	اسنا  بجوار مجمع المحاكم	11496
 TV	البحر الاحمر	الغردقة	الغردقه السقاله ميدان اكا خلف القسم القديم بجوار صيدليه الدكتوره هاجر	1066608066	مركز الكترونيك	TV_Internal_مركز الكترونيك
 UT	بنى سويف	بنى سويف	خلف ادارة المرور	01224340346 - 01010574970	مركز الحسينى	UT_مركز الحسينى بنى سويف
 UT	اسوان	اسوان	التأمين الصحى / بجوار مستشفى التأمين	01016900260	مركز البشير	UT_مركز البشير
-TV	قنا	قنا	قنا – وسط البلد ش الجبيل – ش الجمهورية	01501545410 01023236239	مركز العالمية قنا	TV_Internal_مركز العالمية قنا
 TV	الاقصر	الاقصر	الاقصر - شارع مطحن الاتحاد	01145502624 01553865965	مركز الدولي للصيانة	TV_Internal_مركز الدولي للصيانة
 TV	المنيا	ملوى	المنيا - ملوى شارع امين الريدى امام قصر حياه النوس	1019209582	مركز هشام محمود - المنيا	TV_Internal_مركز هشام محمود - المنيا
 UT	القليوبية	القناطر الخيرية	3 شارع بلال بن رباح القناطر الخيرية	1061167640	مؤسسه السلام للمقاولات والتبريد	UT_مؤسسه السلام للمقاولات والتبريد
@@ -239,13 +303,13 @@ UT	القليوبية	القناطر الخيرية	حوض ثابت التقسي
 UT	القاهرة	حلوان	عنوان المكان الجديد 65ب شارع رياض علي شارع اسماعيل كامل بجوار سيراميكا كلوبترا	1095314567	مركز محمد ابراهيم فتحي	UT_مركز محمد ابراهيم فتحي
 UT	القاهرة	المقطم	الهضبه الوسطى - قطعه 6618 - الحى5 - الدور الارضى	1111529060	مركز كايرو كول	UT_مركز كايرو كول
 UT	القاهرة	العاشر من رمضان	قطعه 770ابنى بيتك الحى العاشر خلف مسجد فاطمه الزهراء. العاشر من رمضان	1115955283	مركز خدمة العالمية-الشرقية	UT_مركز العالمية -الشرقية
-TV	القاهرة	 شبرا مصر	27شارع الوجوه شبرا مصر متفرع من ميدان الافضل	01004213116-01011399528	مركز بريميوم	TV_Internal_مركز بريميوم
+TV	القاهرة	شبرا مصر	27شارع الوجوه شبرا مصر متفرع من ميدان الافضل	01004213116-01011399528	مركز بريميوم	TV_Internal_مركز بريميوم
 UT	الجيزة	كرداسه	الجيزه - ش كامل ابو العلا من شاره ناهيا - المعتمديه - كرداسه	01035110686 - 01227871754	مركز احمد جلال محمد عبد السلام	مركز احمد جلال محمد عبد السلام
-UT	القليوبية	الخانكه 	12شارع ابراهيم عواد امام سنترال عباد الرحمن	1069966602 - 01116320008	مركز نيو ام ام لصيانة الاجهزة المنزلية	UT_مركز ام ام
+UT	القليوبية	الخانكه	12شارع ابراهيم عواد امام سنترال عباد الرحمن	1069966602 - 01116320008	مركز نيو ام ام لصيانة الاجهزة المنزلية	UT_مركز ام ام
 UT	القليوبية	مؤسسه الزكاه	شارع احمد سلامه من شارع مؤسسه الذكاه ا الرئيسي مام قاعه ليليتى المرج القاهرة	01022659194	مركز اكسبرس القاهرة	UT_مركز اكسبرس القاهرة
 TV	القاهرة	معادى	شارع عمر بن الخطاب رقم 10 تقسيم المساحه المعادى	01115508290	مركز المصرية	TV_Internal_مركز المصرية
 UT	الجيزة	فيصل	ش جمال الدين متفرع من مدرسة الاورمان خلف اولاد رجب اللبينى هرم	01026034024 - 01500025612	مركز المؤسسة المتحده لتوريد اجهزه التكييف	مركز المتحده
-UT	القاهرة	شبرا مصر	27شارع الوجوه شبرا مصر متفرع من ميدان الافضل 	01004213116-01001675292	مركز بريميوم	UT_مركز بريميوم
+UT	القاهرة	شبرا مصر	27شارع الوجوه شبرا مصر متفرع من ميدان الافضل	01004213116-01001675292	مركز بريميوم	UT_مركز بريميوم
 UT	القليوبية	بنها	بنها – شارع كليه التجاره امام كليه التربيه عام	01212879590	مركز المهندس وليد خالد عبد العزيز	UT_مركز المهندس وليد خالد عبد العزيز
 UT	الاسماعلية	الاسماعلية حى ثالث	ش عمر ابن الخطاب الحامول	1093808030	مركز كريم توفيق	UT_مركز كريم توفيق
 UT	شمال سيناء	العريش	العريش -ش على ابن ابى طالب (سوق الخميس) بجوار قسم رابع	-01024367098	مركز ابراهيم عبد الحى	UT_مركزابراهيم عبد الحى
@@ -258,143 +322,155 @@ UT	الفيوم	الفيوم	منطقة مجمع المحاكم اخر شارع 
 UT	البحر الاحمر	الغردقة	الغردقه السقاله ميدان اكا خلف القسم القديم بجوار صيدليه الدكتوره هاجر	1066608066	مركز الكترونيك	UT_مركز الكترونيك
 TV	بنى سويف	بنى سويف	خلف ادارة المرور	01224340346 - 01010574970	مركز الحسينى	TV_Internal_مركز الحسينى
 TV	سيناء	الإسماعيلية /الشيخ زايد	ش السلام - من ش الشهيد طيار احمد فؤاد - حى الحسينية	1284004586	مركز سمارت جروب	TV_Internal_مركز سمارت جروب
-TV	القاهرة	الصف 	الصف ش الجيش امام صيدليه الباهى	01006773423	مركز تامر محمود 	مركز تامر محمود 
+TV	القاهرة	الصف	الصف ش الجيش امام صيدليه الباهى	01006773423	مركز تامر محمود	مركز تامر محمود
 UT	الشرقية	الزقازيق	ش السلام من ش الشهيد طيار احمد فؤاد بكر - حى الحسينية	01023080207 - 01006985138	مركز السيد عبد الحميد	مركز السيد عبد الحميد
 UT	القاهرة	مدينه بدر	مدينه بدر - شارع الزلزال بجوار مسجد السبتيه - مجاوره اولى حى اول رقم 97	1010409104	مركزM.H.A.M مؤسسه ( مهام )	UT_مركز مهام منزلية
-UT	المنيا	المنيا	طريق سكه تله منطقه تقسيم جويش امام مسجد عباد الرحمن	01273050011	مركز ابراهيم ناصر ابراهيم غالى ( للتوكيلات المعتمده )	مركز ابراهيم ناصر`;
-// ================== PARSE ==================
-let data = raw.trim().split("\n").map((line, i)=>{
-    let parts = line.split("\t");
-    return {
-        _i: i,
-        type: parts[0],
-        gov: parts[1],
-        area: parts[2],
-        address: parts[3],
-        phone: parts[4],
-        name: parts[5],
-        odoo: parts[6]
-    };
+UT	المنيا	المنيا	طريق سكه تله منطقه تقسيم جويش امام مسجد عباد الرحمن	01273050011	مركز ابراهيم ناصر ابراهيم غالى ( للتوكيلات المعتمده )	مركز ابراهيم ناصر
+UT	قنا	قنا	شارع مصنع المكرونه امام مالتى فارمه للادويه	01095695087	احمد فتحي	UT_مركز احمد فتحي
+TV	قنا	قنا	شارع مصنع المكرونه امام مالتى فارمه للادويه	01095695087	احمد فتحي	TV_Internal_مركز احمد فتحي`;
+
+// ================== HELPERS ==================
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s ?? "").toLowerCase()
+  .replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
+
+// يرجّع قائمة أرقام نظيفة (يضيف 0 الناقصة، يشيل الشرطات والعلامات الزايدة)
+function parsePhones(p){
+  const txt = String(p ?? "").replace(/["']/g,"").trim();
+  if(!txt) return [];
+  const tokens = txt.split(/[^\d]+/).filter(Boolean);
+  if(tokens.some(t => t.length < 8)) return [txt];           // صيغة غريبة: اعرضها زي ما هي
+  return [...new Set(tokens.map(t => (t.length === 10 && t[0] === "1") ? "0"+t : t))];
+}
+
+let data = raw.trim().split("\n").map((line,i)=>{
+  const p = line.split("\t").map(x => (x ?? "").trim());
+  return { _i:i, type:p[0], gov:p[1], area:p[2], address:p[3], phones:parsePhones(p[4]), name:p[5], odoo:p[6] };
 });
+data.forEach(d => d._s = norm([d.name,d.gov,d.area,d.address,d.phones.join(" ")].join(" ")));
+
 
 // ================== FILTERS ==================
 function refreshFilters(){
-    let govSel = document.getElementById("filterGov");
-    let typeSel = document.getElementById("filterType");
-
-    govSel.innerHTML = `<option value="">كل المحافظات</option>`;
-    typeSel.innerHTML = `<option value="">كل الأنواع</option>`;
-
-    let govs = [...new Set(data.map(d=>d.gov))];
-    let types = [...new Set(data.map(d=>d.type))];
-
-    govs.forEach(g=>{
-        govSel.innerHTML += `<option value="${g}">${g}</option>`;
-    });
-
-    types.forEach(t=>{
-        typeSel.innerHTML += `<option value="${t}">${t}</option>`;
-    });
+  const sel = document.getElementById("filterGov");
+  const cur = sel.value;
+  const govs = [...new Set(data.map(d=>d.gov))].sort((a,b)=>a.localeCompare(b,"ar"));
+  sel.innerHTML = '<option value="">كل المحافظات</option>' +
+    govs.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join("");
+  sel.value = govs.includes(cur) ? cur : "";
 }
 
 // ================== RENDER ==================
+function hl(text, q){
+  const t = esc(text);
+  if(!q) return t;
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), "gi");
+  return t.replace(re, m => `<mark>${m}</mark>`);
+}
+
 function render(){
-    let gov = document.getElementById("filterGov").value;
-    let type = document.getElementById("filterType").value;
+  const gov = document.getElementById("filterGov").value;
+  const typeFilter = document.getElementById("filterType").value;
+  const qRaw = document.getElementById("q").value.trim();
+  const q = norm(qRaw);
 
-    let filtered = data.filter(d=>{
-        return (gov=="" || d.gov==gov) && (type=="" || d.type==type);
-    });
+  const filtered = data
+    .filter(d => (!gov || d.gov===gov) && (!typeFilter || d.type===typeFilter) && (!q || d._s.includes(q)))
+    .sort((a,b)=> a.gov.localeCompare(b.gov,"ar") || a.name.localeCompare(b.name,"ar"));
 
-    let tbody = document.getElementById("tableBody");
-    tbody.innerHTML = "";
+  const tbody = document.getElementById("tableBody");
+  tbody.innerHTML = filtered.map(d=>`
+    <tr>
+      <td data-label="النوع"><span class="badge ${esc(d.type)}">${esc(d.type)}</span></td>
+      <td data-label="المحافظة">${esc(d.gov)}</td>
+      <td data-label="المنطقة">${esc(d.area)}</td>
+      <td data-label="العنوان" class="addr">${hl(d.address,qRaw)}</td>
+      <td data-label="التليفون" class="phone"><div class="phones">${
+        d.phones.map(p=>/^\d+$/.test(p) ? `<a href="tel:${p}">${hl(p,qRaw)}</a>` : esc(p)).join("")
+      }</div></td>
+      <td data-label="المركز" class="name">${hl(d.name,qRaw)}</td>
+      <td class="actions">
+        <button class="action-btn copy" data-act="copy" data-i="${d._i}">نسخ</button>
+        <button class="action-btn delete" data-act="del" data-i="${d._i}">حذف</button>
+      </td>
+    </tr>`).join("");
 
-    filtered.forEach((d)=>{
-
-        let row = `
-        <tr>
-            <td><span class="badge ${d.type}">${d.type}</span></td>
-            <td>${d.gov}</td>
-            <td>${d.area}</td>
-            <td class="addr">${d.address}</td>
-            <td class="phone">${d.phone}</td>
-            <td class="name">${d.name}</td>
-            <td class="actions">
-                <button class="action-btn copy" onclick="copyRow(${d._i})">نسخ</button>
-                <button class="action-btn delete" onclick="deleteRow(${d._i})">حذف</button>
-            </td>
-        </tr>
-        `;
-        tbody.innerHTML += row;
-    });
-
-    document.getElementById("count").textContent = filtered.length + " مركز";
-    if(!filtered.length){
-        tbody.innerHTML = '<tr><td colspan="7" class="empty">لا توجد مراكز مطابقة للتصفية</td></tr>';
-    }
+  if(!filtered.length){
+    tbody.innerHTML = '<tr><td colspan="7" class="empty">لا توجد مراكز مطابقة للبحث أو التصفية</td></tr>';
+  }
+  document.getElementById("count").textContent = `يتم عرض ${filtered.length} من ${data.length} مركز`;
+  document.getElementById("sAll").textContent = data.length;
+  document.getElementById("sUT").textContent = data.filter(d=>d.type==="UT").length;
+  document.getElementById("sTV").textContent = data.filter(d=>d.type==="TV").length;
 }
 
 function showToast(msg){
-    let t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(()=>t.classList.remove("show"), 1800);
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>t.classList.remove("show"), 1800);
 }
 
-// ================== COPY ==================
+// ================== ACTIONS ==================
 function copyRow(i){
-    let d = data.find(x=>x._i==i);
-    let text = `${d.gov}\t${d.area}\t${d.address}\t${d.phone}\t${d.name}`;
-    navigator.clipboard.writeText(text);
-    showToast("تم النسخ ✓");
+  const d = data.find(x=>x._i==i); if(!d) return;
+  const text = `${d.gov}\t${d.area}\t${d.address}\t${d.phones.join(" - ")}\t${d.name}`;
+  const done = () => showToast("تم النسخ ✓");
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+  function fallback(){
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ showToast("تعذّر النسخ"); }
+    ta.remove();
+  }
 }
 
-// ================== DELETE ==================
 function deleteRow(i){
-    let pass = prompt("ادخل الباسورد:");
-    if(pass=="2811"){
-        data = data.filter(x=>x._i!=i);
-        render();
-        refreshFilters();
-    }else{
-        alert("باسورد خطأ");
-    }
+  const d = data.find(x=>x._i==i); if(!d) return;
+  const pass = prompt(`حذف «${d.name}» (${d.type})\nادخل الباسورد:`);
+  if(pass === null) return;
+  if(pass !== PASS){ alert("باسورد خطأ"); return; }
+  data = data.filter(x=>x._i!=i);
+  refreshFilters(); render(); showToast("تم الحذف");
 }
 
 // ================== ADD ==================
-function addCenter(){
-    let pass = prompt("ادخل الباسورد:");
-    if(pass!="2811"){
-        alert("باسورد خطأ");
-        return;
-    }
-
-    let type = prompt("نوع المنتج");
-    let gov = prompt("المحافظة");
-    let area = prompt("المنطقة");
-    let address = prompt("العنوان");
-    let phone = prompt("التليفون");
-    let name = prompt("اسم المركز");
-    let odoo = type + "_" + name;
-
-    data.push({
-        _i: data.length ? Math.max(...data.map(x=>x._i))+1 : 0,
-        type,gov,area,address,phone,name,odoo
-    });
-
-    render();
-    refreshFilters();
-}
+const dlg = document.getElementById("dlg");
+document.getElementById("addBtn").onclick = () => { document.getElementById("addForm").reset(); document.getElementById("fErr").textContent=""; dlg.showModal(); };
+document.getElementById("fCancel").onclick = () => dlg.close();
+document.getElementById("addForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  if(v("fPass") !== PASS){ document.getElementById("fErr").textContent = "باسورد خطأ"; return; }
+  const type = v("fType"), name = v("fName");
+  const d = {
+    _i: data.length ? Math.max(...data.map(x=>x._i))+1 : 0,
+    type, gov:v("fGov"), area:v("fArea"), address:v("fAddr"),
+    phones: parsePhones(v("fPhone")), name, odoo: type+"_"+name
+  };
+  d._s = norm([d.name,d.gov,d.area,d.address,d.phones.join(" ")].join(" "));
+  data.push(d);
+  dlg.close(); refreshFilters(); render(); showToast("تمت الإضافة ✓");
+});
 
 // ================== EVENTS ==================
+document.getElementById("tableBody").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-act]"); if(!b) return;
+  b.dataset.act === "copy" ? copyRow(b.dataset.i) : deleteRow(b.dataset.i);
+});
 document.getElementById("filterGov").onchange = render;
+document.getElementById("q").addEventListener("input", render);
 document.getElementById("filterType").onchange = render;
+document.getElementById("reset").onclick = ()=>{
+  document.getElementById("q").value = ""; document.getElementById("filterGov").value = "";
+  document.getElementById("filterType").value = "";
+  render();
+};
 
 refreshFilters();
 render();
-
 </script>
-
 </body>
 </html>
