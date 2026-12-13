@@ -81,6 +81,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
 tbody tr:hover{background:rgba(246,185,59,.07)}
 tbody tr:last-child td{border-bottom:none}
 td.name{font-weight:700; min-width:170px}
+.mgr{font-weight:400; font-size:12.5px; color:var(--accent); margin-top:2px}
 td.addr{color:var(--muted); min-width:260px}
 td.phone{min-width:150px}
 td.actions{white-space:nowrap}
@@ -213,6 +214,7 @@ dialog .err{color:#ff7a9a; font-size:13px; min-height:1.2em}
       <label>المنطقة <input id="fArea" required></label>
       <label>اسم المركز <input id="fName" required></label>
     </div>
+    <label>المسئول (اختياري) <input id="fMgr"></label>
     <label>العنوان <input id="fAddr" required></label>
     <label>التليفون (لو أكتر من رقم افصل بينهم بـ -) <input id="fPhone" inputmode="tel" required></label>
     <label>الباسورد <input id="fPass" type="password" required autocomplete="off"></label>
@@ -326,8 +328,8 @@ TV	القاهرة	الصف	الصف ش الجيش امام صيدليه البا
 UT	الشرقية	الزقازيق	ش السلام من ش الشهيد طيار احمد فؤاد بكر - حى الحسينية	01023080207 - 01006985138	مركز السيد عبد الحميد	مركز السيد عبد الحميد
 UT	القاهرة	مدينه بدر	مدينه بدر - شارع الزلزال بجوار مسجد السبتيه - مجاوره اولى حى اول رقم 97	1010409104	مركزM.H.A.M مؤسسه ( مهام )	UT_مركز مهام منزلية
 UT	المنيا	المنيا	طريق سكه تله منطقه تقسيم جويش امام مسجد عباد الرحمن	01273050011	مركز ابراهيم ناصر ابراهيم غالى ( للتوكيلات المعتمده )	مركز ابراهيم ناصر
-UT	قنا	قنا	شارع مصنع المكرونه امام مالتى فارمه للادويه	01095695087	احمد فتحي	UT_مركز احمد فتحي
-TV	قنا	قنا	شارع مصنع المكرونه امام مالتى فارمه للادويه	01095695087	احمد فتحي	TV_Internal_مركز احمد فتحي`;
+UT	قنا	قنا	شارع مصنع المكرونه امام مالتى فارمه للادويه	01095695087	فرع قنا	UT_فرع قنا	احمد فتحي
+TV	قنا	قنا	شارع مصنع المكرونه امام مالتى فارمه للادويه	01095695087	فرع قنا	TV_Internal_فرع قنا	احمد فتحي`;
 
 // ================== HELPERS ==================
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -345,9 +347,9 @@ function parsePhones(p){
 
 let data = raw.trim().split("\n").map((line,i)=>{
   const p = line.split("\t").map(x => (x ?? "").trim());
-  return { _i:i, type:p[0], gov:p[1], area:p[2], address:p[3], phones:parsePhones(p[4]), name:p[5], odoo:p[6] };
+  return { _i:i, type:p[0], gov:p[1], area:p[2], address:p[3], phones:parsePhones(p[4]), name:p[5], odoo:p[6], manager:p[7]||"" };
 });
-data.forEach(d => d._s = norm([d.name,d.gov,d.area,d.address,d.phones.join(" ")].join(" ")));
+data.forEach(d => d._s = norm([d.name,d.manager,d.gov,d.area,d.address,d.phones.join(" ")].join(" ")));
 
 
 // ================== FILTERS ==================
@@ -388,7 +390,7 @@ function render(){
       <td data-label="التليفون" class="phone"><div class="phones">${
         d.phones.map(p=>/^\d+$/.test(p) ? `<a href="tel:${p}">${hl(p,qRaw)}</a>` : esc(p)).join("")
       }</div></td>
-      <td data-label="المركز" class="name">${hl(d.name,qRaw)}</td>
+      <td data-label="المركز" class="name">${hl(d.name,qRaw)}${d.manager ? `<div class="mgr">المسئول: ${hl(d.manager,qRaw)}</div>` : ""}</td>
       <td class="actions">
         <button class="action-btn copy" data-act="copy" data-i="${d._i}">نسخ</button>
         <button class="action-btn delete" data-act="del" data-i="${d._i}">حذف</button>
@@ -414,7 +416,7 @@ function showToast(msg){
 // ================== ACTIONS ==================
 function copyRow(i){
   const d = data.find(x=>x._i==i); if(!d) return;
-  const text = `${d.gov}\t${d.area}\t${d.address}\t${d.phones.join(" - ")}\t${d.name}`;
+  const text = `${d.gov}\t${d.area}\t${d.address}\t${d.phones.join(" - ")}\t${d.name}${d.manager ? " - المسئول: "+d.manager : ""}`;
   const done = () => showToast("تم النسخ ✓");
   if(navigator.clipboard && window.isSecureContext){
     navigator.clipboard.writeText(text).then(done, fallback);
@@ -448,9 +450,9 @@ document.getElementById("addForm").addEventListener("submit", e=>{
   const d = {
     _i: data.length ? Math.max(...data.map(x=>x._i))+1 : 0,
     type, gov:v("fGov"), area:v("fArea"), address:v("fAddr"),
-    phones: parsePhones(v("fPhone")), name, odoo: type+"_"+name
+    phones: parsePhones(v("fPhone")), name, odoo: type+"_"+name, manager: v("fMgr")
   };
-  d._s = norm([d.name,d.gov,d.area,d.address,d.phones.join(" ")].join(" "));
+  d._s = norm([d.name,d.manager,d.gov,d.area,d.address,d.phones.join(" ")].join(" "));
   data.push(d);
   dlg.close(); refreshFilters(); render(); showToast("تمت الإضافة ✓");
 });
