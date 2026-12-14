@@ -2833,7 +2833,7 @@ select option{font-size:15.5px !important}
         </div>
         <div class="eh-row">
             <span class="eh-label">التكلفة:</span>
-            <span class="eh-value">مجاني (لو الأوراق سليمة) + 350ج رسوم زيارة منزلية لو مش قادر ييجي الفرع.</span>
+            <span class="eh-value">مجاني (لو الأوراق سليمة) + <span class="vf" data-base="350">350ج</span> رسوم زيارة منزلية لو مش قادر ييجي الفرع.</span>
         </div>
         <div class="reason-box">
             <strong>السبب الأساسي:</strong> عدم تغيير عمود المغنيسيوم في ميعاده (كل 6 شهور)، ودي حاجة موضحه في: كتيب التشغيل + شهادة الضمان + وأحياناً على السخان نفسه.<br>
@@ -2862,7 +2862,7 @@ select option{font-size:15.5px !important}
                 </tr>
                 <tr>
                     <td>كشف علي الجهاز لدى العميل</td>
-                    <td>عميل السنة الأولى - تسريب مياه - زيارة منزلية 350ج رسوم زيارة</td>
+                    <td>عميل السنة الأولى - تسريب مياه - زيارة منزلية <span class="vf" data-base="350">350ج</span> رسوم زيارة</td>
                     <td>Field Service</td>
                     <td>زيارة منزلية عادية على الكباستي الموجوده</td>
                     <td>المركز سيقوم بكتابة تقرير ويتم عمل الاستبدال والتوريد للعميل من خلالنا</td>
@@ -2886,8 +2886,8 @@ select option{font-size:15.5px !important}
             <span class="eh-label">الخيارات:</span>
             <span class="eh-value">
                 1. تغيير الحلة في الفرع: ثمن الحلة فقط.<br>
-                2. تغيير الحلة في البيت: 350ج زيارة + تكلفة الحلة.<br>
-                3. استبدال بجهاز جديد لدى العميل: ثمن الجهاز الجديد + 350ج زيارة.<br>
+                2. تغيير الحلة في البيت: <span class="vf" data-base="350">350ج</span> زيارة + تكلفة الحلة.<br>
+                3. استبدال بجهاز جديد لدى العميل: ثمن الجهاز الجديد + <span class="vf" data-base="350">350ج</span> زيارة.<br>
                 4. استبدال بجهاز جديد من الفرع: ثمن الجهاز الجديد.
             </span>
         </div>
@@ -2922,7 +2922,7 @@ select option{font-size:15.5px !important}
                 </tr>
                 <tr>
                     <td>تغيير حلة لدى العميل</td>
-                    <td>عميل بعد السنة الأولى - تسريب مياه - زيارة منزلية 350ج + ثمن تغيير الحلة</td>
+                    <td>عميل بعد السنة الأولى - تسريب مياه - زيارة منزلية <span class="vf" data-base="350">350ج</span> + ثمن تغيير الحلة</td>
                     <td>Field Service</td>
                     <td>زيارة منزلية عادية على الكباستي الموجوده</td>
                     <td>المركز سيغير الحلة في منزل العميل</td>
@@ -2940,7 +2940,7 @@ select option{font-size:15.5px !important}
                 </tr>
                 <tr>
                     <td> تغير منتج جديد لدى العميل بدلا من تغير الحلة </td>
-                    <td> عميل بعد السنة الأولى - تسريب مياه - زيارة منزلية 350ج + ثمن المنتج الجديد </td>
+                    <td> عميل بعد السنة الأولى - تسريب مياه - زيارة منزلية <span class="vf" data-base="350">350ج</span> + ثمن المنتج الجديد </td>
                     <td>Field Service</td>
                     <td>زيارة منزلية عادية على الكباستي الموجوده</td>
                     <td>المركز سيكتب تقرير ويتم الاستبدال والتوريد من خلالنا</td>
@@ -2966,7 +2966,7 @@ select option{font-size:15.5px !important}
             <span class="eh-label">الخيارات:</span>
             <span class="eh-value">
                 1. شراء من الفرع: خصم 10%.<br>
-                2. توصيل للبيت: 350ج زيارة + خصم 10%.
+                2. توصيل للبيت: <span class="vf" data-base="350">350ج</span> زيارة + خصم 10%.
             </span>
         </div>
         <div class="reason-box">
@@ -2996,7 +2996,7 @@ select option{font-size:15.5px !important}
                 </tr>
                 <tr>
                     <td>توريد الجهاز الجديد للعميل</td>
-                    <td>عميل خارج الضمان - تسريب مياه - زيارة منزلية 350ج + خصم 10%علي سعر الجهاز الجديد</td>
+                    <td>عميل خارج الضمان - تسريب مياه - زيارة منزلية <span class="vf" data-base="350">350ج</span> + خصم 10%علي سعر الجهاز الجديد</td>
                     <td>Field Service</td>
                     <td>زيارة منزلية عادية على الكباستي الموجوده</td>
                     <td>Wait Center</td>
@@ -5125,6 +5125,60 @@ window.frMark=mark;window.frResetAll=resetAll;window.frCopyMsg=copyMsg;window.fr
 window.frShowCard=showCard;window.frOpenZoom=openZoom;window.frCloseZoom=closeZoom;window.frChangeZoom=changeZoom;
 })();
 
+</script>
+
+<style>
+.vf{white-space:nowrap}
+.vf.vf-on{color:#ffd479;font-weight:800;background:rgba(255,212,121,.12);border-radius:5px;padding:0 4px}
+</style>
+<script>
+/* رسوم الزيارة في دليل السخان: بتتغير حسب المحافظة، وبتاخد نفس الرقم الظاهر في "رسوم الزيارة" */
+(function(){
+  function parseFee(txt){
+    if(!txt) return null;
+    var parts = txt.split(/━+/);
+    var main = parts[0];
+    var m = main.match(/(\d+)\s*(?:جنيه|جنية|ج)/);
+    if(!m) return null;
+    var res = { normal: parseInt(m[1],10), special: [] };
+    var re = /•\s*([^:\n]+):\s*\n[^\d\n]*(\d+)\s*(?:جنيه|جنية|ج)/g, s;
+    while((s = re.exec(txt)) !== null){
+      res.special.push({ name: s[1].trim(), fee: parseInt(s[2],10) });
+    }
+    return res;
+  }
+  function label(fee){
+    var out = fee.normal + 'ج';
+    if(fee.special.length){
+      out += ' (' + fee.special.map(function(x){ return x.name + ': ' + x.fee + 'ج'; }).join(' - ') + ')';
+    }
+    return out;
+  }
+  var lastKey = null;
+  function syncHeaterFees(){
+    var box = document.getElementById('serviceCost');
+    var spans = document.querySelectorAll('#gp-heater .vf');
+    if(!box || !spans.length) return;
+    var txt = box.value || '';
+    var fee = parseFee(txt);
+    var key = fee ? JSON.stringify(fee) : '';
+    if(key === lastKey) return;
+    lastKey = key;
+    spans.forEach(function(sp){
+      if(fee){
+        sp.textContent = label(fee);
+        sp.classList.add('vf-on');
+      }else{
+        sp.textContent = sp.getAttribute('data-base') + 'ج';   // مفيش محافظة مختارة: الرقم الأساسي
+        sp.classList.remove('vf-on');
+      }
+    });
+  }
+  setInterval(syncHeaterFees, 300);
+  document.addEventListener('change', function(){ setTimeout(syncHeaterFees, 50); });
+  window.syncHeaterFees = syncHeaterFees;
+  window.__parseHeaterFee = parseFee;
+})();
 </script>
 </body>
 </html>
