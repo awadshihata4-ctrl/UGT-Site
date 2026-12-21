@@ -53,8 +53,9 @@ body{font-family:'Cairo',sans-serif;min-height:100vh;color:var(--ink);background
 .note strong{display:block;font-size:15px;margin-bottom:4px}
 .note p{font-size:13.5px;line-height:1.8;color:var(--mu)}
 .frame{width:100%;height:calc(100vh - 150px);min-height:520px;border:1px solid var(--ln);border-radius:18px;background:#fff}
+.card:nth-child(3n+1):last-child{grid-column:2}
 @media(max-width:1180px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.wrap{padding:12px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card:last-child{grid-column:1/-1}.notes{grid-template-columns:1fr}.hd{padding:12px 16px}.lg h1{font-size:17px}.back{padding:0 14px;font-size:13px}}
+@media(max-width:760px){.wrap{padding:12px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card:nth-child(3n+1):last-child{grid-column:auto}.notes{grid-template-columns:1fr}.hd{padding:12px 16px}.lg h1{font-size:17px}.back{padding:0 14px;font-size:13px}}
 
 .fs{display:none;background:rgba(255,255,255,.12);color:#fff}
 body.view .fs{display:flex}
@@ -95,6 +96,7 @@ body.view .frame{height:100%;min-height:0;border-radius:16px}
 <a class="card" data-page="Hande -UNsales-compalin.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-clipboard-list"></i></span><b>Handling &amp; UN Sales</b><small>متابعة الشكاوى</small></a>
 <a class="card" data-page="3cx-odoo.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-headset"></i></span><b>3CX &amp; Odoo</b><small>روابط النظام</small></a>
 <a class="card" data-page="employee-guidelines.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-info-circle"></i></span><b>تعليمات هامة للكول سنتر</b><small>إرشادات الموظفين</small></a>
+<a class="card" data-page="back_office_booking_guide.html" role="button" tabindex="0"><span class="ic"><i class="fas fa-calendar-check"></i></span><b>Booking Procedures &amp; Back Office</b><small>إجراءات الحجز ومتابعة البلاغات</small></a>
   </div>
   <section class="sec"><h2>توجيهات وإرشادات للموظفين</h2>
     <div class="notes">
@@ -106,7 +108,7 @@ body.view .frame{height:100%;min-height:0;border-radius:16px}
   </section>
 </template>
 <script>
-const urls={"sms.html":"sms.html","model-serial.html":"model-serial.html","visit-fees.html":"visit-fees.html","faults.html":"faults.html","electric-heater.html":"electric-heater.html","misuse.html":"misuse.html","Hande -UNsales-compalin.html":"Hande -UNsales-compalin.html","fridges.html":"fridges.html","spare-parts.html":"spare-parts.html","service-centers.html":"service-centers.html","3cx-odoo.html":"3cx-odoo.html","whatsapp-scripts.html":"whatsapp-scripts.html","unionair-script.html":"unionair-script.html","employee-guidelines.html":"employee-guidelines.html"};
+const urls={"sms.html":"sms.html","model-serial.html":"model-serial.html","visit-fees.html":"visit-fees.html","faults.html":"faults.html","electric-heater.html":"electric-heater.html","misuse.html":"misuse.html","Hande -UNsales-compalin.html":"Hande -UNsales-compalin.html","fridges.html":"fridges.html","spare-parts.html":"spare-parts.html","service-centers.html":"service-centers.html","3cx-odoo.html":"3cx-odoo.html","whatsapp-scripts.html":"whatsapp-scripts.html","unionair-script.html":"unionair-script.html","employee-guidelines.html":"employee-guidelines.html","back_office_booking_guide.html":"back_office_booking_guide.html"};
 const content=document.getElementById('dynamicContent');
 const home=document.getElementById('homeTpl').innerHTML;
 const titles={};
