@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UGT Booking - يونيون اير</title>
@@ -395,7 +395,20 @@
         #hypermarkets-msg, #hypermarkets-msg * { color: #a7f3d0 !important; }
         #hypermarkets-msg input { color: #ffffff !important; font-size: 13px !important; }
         #hypermarkets-msg #hyper-no-result { color: #ffb4ab !important; }
-    </style>
+    
+/* بحث واضح داخل قوائم المحافظة والمنتج */
+.select2-container--open .select2-search--dropdown { padding: 10px !important; background: #20334a !important; border-bottom: 2px solid #18c7b8 !important; }
+.select2-container--open .select2-search--dropdown .select2-search__field {
+    display: block !important; box-sizing: border-box !important; width: 100% !important;
+    height: 43px !important; padding: 9px 14px !important;
+    background: #fff !important; color: #142438 !important;
+    border: 3px solid #12b8a8 !important; border-radius: 9px !important;
+    font-size: 15px !important; font-weight: 700 !important;
+    outline: none !important; direction: rtl !important;
+    box-shadow: 0 0 0 3px rgba(18,184,168,.22) !important;
+}
+.select2-container--open .select2-search__field::placeholder { color: #526277 !important; opacity: 1 !important; }
+</style>
 <style id="ugt-guide-styles">
 /* ===== تخطيط 3 أعمدة: النموذج | دليل المنتج | الضمان والرسوم ===== */
 .ugt-main > .ugt-panel.ugt-panel-form{flex:0 0 300px;max-width:300px}
@@ -3326,6 +3339,12 @@ select option{font-size:15.5px !important}
                     <input type="text" id="warrantyStatus" readonly style="display:none;">
                 </div>
 
+                <!-- مدة تحديد الموعد: تتغير حسب المحافظة والمدينة -->
+                <div class="section-label"><span class="icon">🕒</span> مدة تحديد الموعد</div>
+                <div class="ugt-form-group">
+                    <div class="fee-box" id="appointmentDuration" role="status" aria-live="polite">يرجى اختيار المحافظة أولاً</div>
+                </div>
+
                 <!-- رسوم الزيارة -->
                 <div class="section-label"><span class="icon">🔥</span> رسوم الزيارة</div>
                 <div class="ugt-form-group">
@@ -3517,6 +3536,23 @@ select option{font-size:15.5px !important}
         $('#brandDisplay').text(brand || 'Unionaire');
         $('#productDisplay').text(product || '—');
     }
+
+    // مدة تحديد الموعد حسب المحافظة.
+    function updateAppointmentDuration() {
+        var stateId = String($('#state').val() || $('#stateid').val() || '');
+        var message = 'يرجى اختيار المحافظة أولاً';
+        if (['690', '695', '701', '702'].includes(stateId)) {
+            message = 'يتم تحديد الموعد خلال 48 ساعة.';
+        } else if (['693', '705', '708', '711', '714'].includes(stateId)) {
+            message = 'يتم تحديد مواعيد مأمورية، وسيتم الاتصال بحضرتك بمجرد تحديد المأمورية.';
+        } else if (stateId) {
+            message = 'يتم تحديد الموعد خلال 72 ساعة.';
+        }
+        $('#appointmentDuration').text(message);
+    }
+    $('#state').on('change', updateAppointmentDuration);
+    setInterval(updateAppointmentDuration, 500);
+    $(document).ready(updateAppointmentDuration);
 
     function updateCurrentLocDisplay() {
         var stateText = $('#staten').text();
@@ -3923,6 +3959,9 @@ select option{font-size:15.5px !important}
                 const issueDate = new Date($('#issueDate').val().split('/').reverse().join('-'));
                 const selectedYear = issueDate.getFullYear();
                 const firstDropdownValue = $('#firstDropdown').val();
+                if (selectedProduct === 'Cooker' && selectedYear >= 2023 && firstDropdownValue === 'option1') {
+                    return '7 أو 10 سنوات حسب شهادة الضمان لدى العميل';
+                }
                 
                 let warrantyPeriod = 'غير متاح';
 
@@ -4270,6 +4309,10 @@ select option{font-size:15.5px !important}
                         productDetails.default;
                 }
 
+                // البوتاجاز من تاريخ صرف 2023: المدة حسب شهادة ضمان العميل.
+                if (selectedProduct === 'Cooker' && selectedYear >= 2023) {
+                    return '7 سنوات أو 10 سنوات ضمان شامل، حسب المدة الموضحة بشهادة الضمان لدى العميل.';
+                }
                 return totalWarrantyPeriod;
             }
 
@@ -4354,7 +4397,21 @@ select option{font-size:15.5px !important}
     $(document).ready(function () {
         $("#state").select2({
             placeholder: "اختار المحافظة",
-            allowClear: true
+            allowClear: true,
+            minimumResultsForSearch: 0,
+            width: '100%',
+            dir: 'rtl'
+        });
+        $("#products-list").select2({
+            placeholder: "اختار المنتج",
+            allowClear: true,
+            minimumResultsForSearch: 0,
+            width: '100%',
+            dir: 'rtl'
+        });
+        // فتح مربع الكتابة تلقائياً عند فتح قائمة المحافظة أو المنتج.
+        $("#state, #products-list").on('select2:open', function () {
+            setTimeout(function () { $('.select2-container--open .select2-search__field').attr('placeholder', '🔍 اكتب هنا للبحث...').trigger('focus'); }, 0);
         });
 
         $("#city").select2({
