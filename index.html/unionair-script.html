@@ -1,142 +1,594 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دليل مكالمات خدمة العملاء – يونيون اير</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة مكالمة — يونيون اير</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#0a1020;--card:#161c2b;--text:#e2e8f0;--muted:#94a3b8;--brand:#6865f2;--brandtext:#a5a3ff;--brand2:#1e2538;--accent:#f4970c;--ok:#3ddba0;--okbg:#0f2a24;--warn:#ffb84d;--warnbg:#2e2010;--say:#1a2040;--line:#2c313f}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.8}
-header{background:linear-gradient(135deg,#6865f2 0%,#119ee9 25%,#13b4a8 50%,#0fb67f 68%,#f4970c 84%,#ef4740 100%);color:#fff;padding:22px 16px;text-align:center}
-header h1{margin:0;font-size:1.5rem}header p{margin:4px 0 0;opacity:.85;font-size:.95rem}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px}
-nav button{flex:0 0 auto;border:0;background:var(--brand2);color:#cbd5e1;font:inherit;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
-nav button.on{background:linear-gradient(135deg,#6865f2,#885df6);color:#fff}
-nav button[data-t="t2"].on{background:linear-gradient(135deg,#119ee9,#2368ea)}
-nav button[data-t="t3"].on{background:linear-gradient(135deg,#f4970c,#ea5d0c)}
-nav button[data-t="t4"].on{background:linear-gradient(135deg,#0fb67f,#05986a)}
-nav button[data-t="t5"].on{background:linear-gradient(135deg,#af54ee,#e749a0)}
-nav button[data-t="t6"].on{background:linear-gradient(135deg,#f86e1b,#ef4740)}
-main{max-width:820px;margin:0 auto;padding:14px}
-section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
-h2{margin:0 0 10px;font-size:1.25rem;color:var(--brandtext)}
-#t2 h2{color:#5ec8ff}#t3 h2{color:#ffb84d}#t4 h2{color:#3ddba0}#t5 h2{color:#e08cff}#t6 h2{color:#ff8a80}
-h3{margin:0 0 6px;font-size:1.05rem}
-.say{background:var(--say);border-inline-start:5px solid var(--brand);border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:600}
-.say small{display:block;color:var(--muted);font-weight:400}
-.warn{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600}
-.ok{background:var(--okbg);color:var(--ok);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:620px){.grid{grid-template-columns:1fr}}
-.chk{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;cursor:pointer;border:1px solid var(--line);margin-bottom:8px;background:var(--card)}
-.chk input{width:22px;height:22px;margin-top:5px;accent-color:var(--ok);flex:0 0 auto}
-.chk .e{font-size:1.5rem;flex:0 0 auto}
-.chk b{display:block}.chk span.d{color:var(--muted);font-size:.93rem}
-.chk:has(input:checked){background:var(--okbg);border-color:var(--ok)}
-.chk:has(input:checked) b{text-decoration:line-through;opacity:.7}
-.tbl{overflow-x:auto}
+:root{
+  --navy:#14213d; --navy-2:#1e2f55; --yellow:#ffe45e; --teal:#2ec4a6;
+  --red:#ff5d5d; --orange:#ff8a4c; --blue:#0a7ea4; --bg:#ff6b4a;
+  --card:#ffffff; --muted:#5b6785; --line:#e3e8f2;
+  --shadow:6px 6px 0 var(--navy);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--navy);
+  min-height:100vh;line-height:1.7;transition:background .6s;padding:16px;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:4px dashed #fff;outline-offset:3px}
+
+/* ===== Layout ===== */
+.app{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr;gap:18px}
+
+/* ===== Hero ===== */
+.hero{
+  background:var(--card);border:4px solid var(--navy);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:26px 28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;
+}
+.hero .badge{
+  background:var(--navy);color:var(--yellow);font-weight:800;font-size:.8rem;
+  padding:4px 12px;border-radius:99px;letter-spacing:.5px;
+}
+.hero h1{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:900;line-height:1.3;flex:1;min-width:220px}
+.hero p{color:var(--muted);font-weight:600;font-size:.95rem;width:100%}
+.hero .cta{
+  background:var(--navy);color:#fff;border:none;border-radius:14px;padding:12px 26px;
+  font-weight:800;font-size:1rem;box-shadow:4px 4px 0 rgba(20,33,61,.3);transition:.15s;
+}
+.hero .cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(20,33,61,.3)}
+
+/* ===== Top bar ===== */
+.topbar{
+  position:sticky;top:10px;z-index:40;background:var(--card);border:4px solid var(--navy);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 18px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.avatar{
+  width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;
+  border:3px solid var(--navy);background:#fff;flex:none;
+}
+.mood-wrap{flex:1;min-width:160px}
+.mood-label{font-size:.8rem;font-weight:700;color:var(--muted)}
+.mood-track{height:16px;border:3px solid var(--navy);border-radius:99px;overflow:hidden;margin-top:4px;background:#f0f3fa}
+.mood-track i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#7ee0c8);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.score{
+  font-weight:900;font-size:1.3rem;background:var(--yellow);border:3px solid var(--navy);
+  border-radius:12px;padding:2px 14px;white-space:nowrap;
+}
+
+/* ===== Steps rail ===== */
+.rail{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.rail button{
+  flex:none;display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--navy);
+  border-radius:99px;padding:6px 14px;font-weight:800;font-size:.85rem;color:var(--navy);
+  transition:.15s;white-space:nowrap;
+}
+.rail button .dot{width:10px;height:10px;border-radius:50%;background:#c9d3e6}
+.rail button.active{background:var(--navy);color:#fff}
+.rail button.active .dot{background:var(--yellow)}
+.rail button.done .dot{background:var(--teal)}
+.rail button:hover{transform:translateY(-2px)}
+
+/* ===== Scene ===== */
+.scene{
+  background:var(--card);border:4px solid var(--navy);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:24px;animation:slideIn .45s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scene h2{font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:900;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+
+/* Chat bubbles */
+.chat{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.msg{display:flex;gap:12px;align-items:flex-end;max-width:92%}
+.msg.agent{align-self:flex-end;flex-direction:row-reverse}
+.msg .bubble{
+  background:#f2f6ff;border:3px solid var(--navy);border-radius:20px 20px 20px 6px;
+  padding:12px 16px;font-weight:700;font-size:1.05rem;position:relative;
+}
+.msg.agent .bubble{background:var(--yellow);border-radius:20px 20px 6px 20px}
+.msg .who{font-size:.72rem;font-weight:800;color:var(--muted);margin-bottom:4px;letter-spacing:.4px}
+.msg .bubble.wrong{background:#ffe3e3;border-color:var(--red)}
+.msg .bubble.right{background:#dcf9ef;border-color:var(--teal)}
+
+/* Reveal button */
+.reveal{
+  background:var(--navy);color:#fff;border:none;border-radius:12px;padding:10px 22px;
+  font-weight:800;font-size:.95rem;box-shadow:4px 4px 0 rgba(20,33,61,.3);margin:6px 0 14px;
+  transition:.15s;
+}
+.reveal:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(20,33,61,.3)}
+
+/* Info / warning / error boxes */
+.callout{
+  border-radius:14px;padding:12px 16px;font-weight:700;font-size:.95rem;margin:10px 0;
+  border:3px solid var(--navy);background:#fff;
+}
+.callout.info{border-inline-start:8px solid var(--blue);background:#f2f9ff}
+.callout.warn{border-inline-start:8px solid var(--orange);background:#fff6ec}
+.callout.ok{border-inline-start:8px solid var(--teal);background:#e9fbf2}
+.callout.err{border-inline-start:8px solid var(--red);background:#fff0f0}
+.callout ul{padding-inline-start:20px;margin-top:6px}
+.callout li{margin:3px 0}
+
+/* Criteria cards */
+.criteria{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.crit{
+  background:#fff;border:3px solid var(--navy);border-radius:14px;padding:12px 14px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;
+  transition:.15s;
+}
+.crit:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(20,33,61,.12)}
+.crit.critical{background:var(--navy);color:#fff}
+.crit.critical .pts{color:var(--yellow)}
+.crit .txt{flex:1}
+.crit .txt small{display:block;font-weight:600;font-size:.78rem;color:inherit;opacity:.8;margin-top:4px}
+.crit .pts{font-size:1.2rem;font-weight:900;background:var(--yellow);color:var(--navy);border-radius:10px;padding:2px 10px;flex:none}
+.crit.critical .pts{background:var(--yellow)}
+.crit .note{
+  display:block;margin-top:8px;background:#d8f8e8;color:var(--navy);border-radius:8px;
+  padding:5px 10px;font-size:.78rem;font-weight:700;
+}
+.crit.critical .note{background:var(--yellow)}
+
+/* Table */
+.table-wrap{overflow-x:auto;border:3px solid var(--navy);border-radius:14px;margin-top:16px;background:#fff}
 table{width:100%;border-collapse:collapse}
-td,th{padding:10px;border:1px solid var(--line);text-align:center}
-th{background:var(--brand2);color:var(--brandtext)}
-.reset{border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;padding:6px 12px;border-radius:10px;cursor:pointer}
-ul{margin:6px 0;padding-inline-start:22px}
-main{padding-bottom:64px}
-.credit{background-image:linear-gradient(135deg,#6865f2,#e749a0);position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:10;direction:ltr;color:#fff;font-family:'Cairo',Tahoma,Arial,sans-serif;font-size:.8rem;font-weight:700;padding:6px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25);opacity:.95;pointer-events:none}
+th,td{padding:8px 14px;border-bottom:1px solid var(--line);text-align:start;font-size:.9rem}
+th{background:var(--navy);color:#fff;font-weight:800}
+tr.critical td{background:#fff0f0;font-weight:700}
+tr:last-child td{border-bottom:none}
+
+/* Nav */
+.nav-bar{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.nav-btn{
+  background:var(--card);border:4px solid var(--navy);border-radius:14px;padding:10px 26px;
+  font-weight:800;font-size:1rem;box-shadow:4px 4px 0 var(--navy);transition:.12s;color:var(--navy);
+}
+.nav-btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--navy)}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.nav-btn.primary{background:var(--navy);color:#fff;box-shadow:4px 4px 0 rgba(20,33,61,.3)}
+
+/* ===== Sidebar ===== */
+.side-toggle{
+  position:fixed;top:16px;inset-inline-start:16px;z-index:60;background:var(--navy);color:#fff;
+  border:none;border-radius:14px;padding:10px 18px;font-weight:800;font-size:.95rem;
+  box-shadow:4px 4px 0 rgba(20,33,61,.3);display:flex;align-items:center;gap:8px;
+}
+.overlay{
+  position:fixed;inset:0;background:rgba(20,33,61,.55);opacity:0;visibility:hidden;
+  transition:.3s;z-index:70;backdrop-filter:blur(2px);
+}
+.overlay.show{opacity:1;visibility:visible}
+.sidebar{
+  position:fixed;top:0;inset-inline-start:0;height:100%;width:min(460px,94vw);
+  background:#fff;border-inline-end:4px solid var(--navy);z-index:80;
+  transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;box-shadow:10px 0 30px rgba(20,33,61,.25);
+}
+html[dir="rtl"] .sidebar{transform:translateX(105%)}
+.sidebar.open{transform:translateX(0)!important}
+.side-head{
+  background:var(--navy);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:4px solid var(--yellow);
+}
+.side-head h3{font-size:1.1rem;font-weight:900;line-height:1.3}
+.side-head small{display:block;color:var(--yellow);font-weight:700;font-size:.75rem;margin-top:2px}
+.side-close{background:var(--yellow);color:var(--navy);border:none;border-radius:10px;padding:6px 14px;font-weight:900}
+.tabs{display:flex;gap:6px;padding:10px 14px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.tab{
+  background:#f0f3fa;border:2px solid transparent;border-radius:10px;padding:6px 14px;
+  font-weight:800;font-size:.82rem;color:var(--navy);transition:.15s;
+}
+.tab.active{background:var(--navy);color:#fff}
+.side-body{overflow-y:auto;padding:16px 18px 30px;flex:1}
+.panel{display:none}
+.panel.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.side-body h4{
+  font-size:1rem;font-weight:900;background:var(--yellow);border:3px solid var(--navy);
+  border-radius:12px;padding:6px 12px;margin:16px 0 10px;
+}
+.side-body h4:first-child{margin-top:0}
+.side-body p,.side-body li{font-size:.9rem;font-weight:600}
+.side-body .quote{
+  background:#f2f7ff;border-inline-start:5px solid var(--blue);border-radius:10px;
+  padding:8px 12px;font-weight:700;margin:8px 0;font-size:.9rem;
+}
+.side-body .field{
+  display:flex;gap:10px;background:#fff;border:2px solid var(--navy);border-radius:12px;
+  padding:8px 10px;margin:8px 0;
+}
+.side-body .field .ic{font-size:1.2rem;flex:none;line-height:1.4}
+.side-body .field b{display:block;font-size:.9rem}
+.side-body .field span{font-size:.8rem;font-weight:600;color:var(--muted)}
+.step-check{
+  list-style:none;display:flex;flex-direction:column;gap:8px;margin:8px 0;
+}
+.step-check li{
+  display:flex;gap:10px;align-items:flex-start;background:#fff;border:3px solid var(--navy);
+  border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700;transition:.15s;
+}
+.step-check li:hover{background:#f7fbff}
+.step-check li.done{background:#d8f8e8;text-decoration:line-through;opacity:.85}
+.step-check .num{font-weight:900;color:var(--blue);flex:none}
+.step-check .txt b{display:block;font-size:.9rem}
+.step-check .txt span{display:block;font-size:.78rem;font-weight:600;color:var(--muted)}
+.dur-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.82rem}
+.dur-table th,.dur-table td{border:2px solid var(--navy);padding:6px 8px;text-align:start}
+.dur-table th{background:var(--navy);color:#fff}
+.dur-table tr:nth-child(even) td{background:#f2f7ff}
+
+/* ===== Expand toggle ===== */
+.side-expand{
+  background:var(--yellow);color:var(--navy);border:none;border-radius:10px;
+  padding:6px 12px;font-weight:900;font-size:1rem;margin-inline-end:6px;
+}
+.sidebar.expanded{
+  width:min(920px,96vw);border-inline-end:none;border-inline-start:4px solid var(--navy);
+  box-shadow:0 0 0 4px var(--yellow),0 10px 40px rgba(20,33,61,.35);
+}
+
+/* Mobile */
+@media(max-width:640px){
+  body{padding:10px}
+  .topbar{padding:8px 12px;gap:10px}
+  .avatar{width:44px;height:44px;font-size:1.3rem}
+  .score{font-size:1.1rem;padding:2px 10px}
+  .scene{padding:16px}
+  .msg{max-width:100%}
+  .side-toggle{top:10px;inset-inline-start:10px;padding:8px 14px;font-size:.85rem}
+  .app{padding-top:52px}
+  .sidebar.expanded{width:100vw}
+}
+
+/* ===== صفحة واحدة بدون سكرول ===== */
+html,body{height:100%;overflow:hidden}
+body{height:100vh;height:100dvh;min-height:0;padding:10px}
+.app{max-width:none;width:100%;height:100%;display:flex;flex-direction:column;gap:8px;padding:0}
+.hero{display:none}
+.topbar{position:static;padding:4px 14px;padding-inline-start:200px;flex:none}
+.avatar{width:40px;height:40px;font-size:1.3rem}
+.mood-label{font-size:1rem}.mood-track{height:12px;margin:0}
+.side-toggle{top:16px}
+.rail{flex:none;padding:0;justify-content:center;flex-wrap:wrap}
+.rail button{font-size:1rem;padding:2px 16px}
+#scene{flex:1;min-height:0;position:relative;overflow:hidden}
+#fit{position:absolute;top:0;right:0;transform-origin:top right}
+.scene,#fit{animation:none}
+#fit{background:#fff;border:3px solid var(--navy);border-radius:18px;padding:14px 18px}
+#fit h2{font-size:1.9rem;margin-bottom:8px;line-height:1.4}
+.chat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:0;align-items:start}
+.msg,.msg.agent{max-width:none;flex-direction:row;align-items:center}
+.msg>div{flex:1}.msg .who{font-size:.9rem;margin:0}.msg .bubble{font-size:1.25rem;line-height:1.55;padding:8px 14px}
+.reveal{font-size:1.15rem;margin:10px 0 0;padding:6px 22px}
+.criteria{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px}
+.crit{font-size:1.2rem;line-height:1.5;padding:8px 12px}.crit .note{font-size:1rem;opacity:1}
+.callout{font-size:1.15rem;margin:10px 0 0;padding:8px 14px}
+.callout ul{display:flex;flex-wrap:wrap;gap:0 42px;margin:0}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.qa section{border:3px solid var(--navy);border-radius:12px;overflow:hidden}
+.qa h3{background:var(--navy);color:#fff;font-size:1.1rem;padding:2px 12px}
+.qa div{display:flex;justify-content:space-between;gap:10px;padding:3px 12px;border-bottom:1px solid var(--line);font-weight:700;font-size:1.05rem;line-height:1.5}
+.qa div.critical{background:#fff0f0}.qa small{display:block;font-size:.88rem;font-weight:600;color:var(--muted)}
+.nav-bar{flex:none;margin:0}.nav-btn{padding:2px 34px;font-size:1.1rem}
+@media(max-width:640px){body{padding:6px}.app{padding-top:0}.topbar{padding-inline-start:12px;margin-top:46px}}
 </style>
 </head>
 <body>
-<header><h1>☎️ دليل مكالمات خدمة العملاء</h1><p>✈️ يونيون اير – السيناريو الرسمي والإجراءات المعتمدة</p></header>
-<nav id="nav">
-<button data-t="t1" class="on">👋 الترحيب</button>
-<button data-t="t2">🔍 مراجعة البيانات</button>
-<button data-t="t3">🛠️ حجز بلاغ صيانة</button>
-<button data-t="t4">📞 متابعة بلاغ</button>
-<button data-t="t5">📋 قواعد التعامل</button>
-<button data-t="t6">🙏 ختام المكالمة</button>
-</nav>
-<main>
 
-<section id="t1" class="on">
-<div class="card"><h2>👋 1. الترحيب الافتتاحي</h2>
-<p>🗣️ ابدأ المكالمة بابتسامة في صوتك، وقل:</p>
-<div class="say">"صباح الخير / مساء الخير.. يونيون اير ....... مع حضرتك.. أقدر أساعد حضرتك إزاي يا فندم؟"<small>🎧 املأ الفراغ باسمك</small></div>
-<div class="ok">✅ بعد الترحيب: اسمع العميل للآخر، وبعدها روح لخطوة مراجعة البيانات 🔍</div></div>
-</section>
+<!-- Sidebar toggle -->
+<button class="side-toggle" id="openSide" aria-controls="sidebar" aria-expanded="false">📖 دليل الاستقبال</button>
+<div class="overlay" id="overlay"></div>
 
-<section id="t2">
-<div class="card"><h2>🔍 2. البحث برقم الهاتف</h2>
-<p>🔐 <b>الأول:</b> شوف العميل بيتصل من رقم مسجل ولا لأ، وحدد السيناريو:</p></div>
-<div class="grid">
-<div class="card"><h3>📱✅ السيناريو الأول: نفس الرقم المسجل</h3><p>ابحث برقم العميل وراجع البيانات معاه:</p></div>
-<div class="card"><h3>📱❓ السيناريو الثاني: رقم غير مسجل</h3>
-<div class="warn">⚠️ للحفاظ على سرية البيانات: العميل هو اللي يقولك بياناته، ماتقراش له بيانات من عندك 🤐</div></div>
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar" aria-label="دليل استقبال المكالمة" aria-hidden="true">
+  <div class="side-head">
+    <div>
+      <h3>استقبال المكالمة بشكل كامل</h3>
+      <small>دليل سريع خطوة بخطوة</small>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button class="side-expand" id="expandSide" title="تكبير / تصغير" aria-label="تكبير أو تصغير النافذة">⛶</button>
+      <button class="side-close" id="closeSide" title="إغلاق">✕</button>
+    </div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="t1" role="tab">👋 ترحيب</button>
+    <button class="tab" data-tab="t2" role="tab">🔍 بحث</button>
+    <button class="tab" data-tab="t3" role="tab">🛠️ حجز</button>
+    <button class="tab" data-tab="t4" role="tab">📞 متابعة</button>
+    <button class="tab" data-tab="t5" role="tab">📋 قواعد</button>
+  </div>
+  <div class="side-body">
+
+    <!-- Panel 1 -->
+    <div class="panel active" id="t1">
+      <h4>👋 1. الترحيب الافتتاحي</h4>
+      <p>🗣️ ابدأ المكالمة بابتسامة في صوتك، وقل:</p>
+      <div class="quote">"صباح الخير / مساء الخير.. يونيون اير ....... مع حضرتك.. أقدر أساعد حضرتك إزاي يا فندم؟"</div>
+      <p>🎧 املأ الفراغ باسمك</p>
+      <div class="quote" style="border-color:var(--teal);background:#e9fbf2">✅ بعد الترحيب: اسمع العميل للآخر، وبعدها روح لخطوة مراجعة البيانات 🔍</div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="panel" id="t2">
+      <h4>🔍 2. البحث برقم الهاتف</h4>
+      <p>🔐 الأول: شوف العميل بيتصل من رقم مسجل ولا لأ، وحدد السيناريو:</p>
+      <div class="field"><span class="ic">📱✅</span><div><b>السيناريو الأول: نفس الرقم المسجل</b><span>ابحث برقم العميل وراجع البيانات معاه.</span></div></div>
+      <div class="field"><span class="ic">📱❓</span><div><b>السيناريو الثاني: رقم غير مسجل</b><span>⚠️ للحفاظ على سرية البيانات: العميل هو اللي يقولك بياناته، ماتقراش له بيانات من عندك 🤐</span></div></div>
+      <h4>📝 المطلوب مراجعته في الحالتين</h4>
+      <div class="field"><span class="ic">👤</span><div><b>الاسم الثلاثي</b><span>راجع الاسم. لو ثنائي ➜ عدّله واستكمله.</span></div></div>
+      <div class="field"><span class="ic">📞</span><div><b>أرقام الهاتف</b><span>لو فيه رقم واحد ➜ اطلب رقم إضافي. لو العميل طلب تعديل أي رقم ➜ عدّله.</span></div></div>
+      <div class="field"><span class="ic">🏠</span><div><b>العنوان بالكامل</b><span>المحافظة ◀ المدينة ◀ العنوان بالتفصيل. لو ناقص ➜ استكمله مع العميل أو عدّله لو طلب.</span></div></div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="panel" id="t3">
+      <h4>🛠️ 3. مكالمة حجز بلاغ صيانة</h4>
+      <p>اتبع الخطوات بالترتيب ✅ (اضغط على الخطوة لما تخلصها):</p>
+      <ul class="step-check" id="sideSteps">
+        <li data-step><span class="num">🔍</span><div class="txt"><b>1) التأكد من البيانات</b><span>راجع بيانات العميل بالكامل (الاسم – الأرقام – العنوان).</span></div></li>
+        <li data-step><span class="num">🎫</span><div class="txt"><b>2) حجز البلاغ</b><span>افتح بلاغ على الريبير (Repair).</span></div></li>
+        <li data-step><span class="num">⚠️</span><div class="txt"><b>3) تسجيل العطل</b><span>اكتب العطل زي ما العميل قاله.</span></div></li>
+        <li data-step><span class="num">🔗</span><div class="txt"><b>4) ربط السيريال</b><span>لو مع العميل سيريال وهو غير مفعّل على بياناته ➜ اربطه.</span></div></li>
+        <li data-step><span class="num">🛡️</span><div class="txt"><b>5) الضمان والرسوم</b><span>اتأكد من موقف الجهاز من الضمان، وبلّغ العميل برسوم الزيارة لو موقفه يستدعي ذلك 💰</span></div></li>
+        <li data-step><span class="num">📅</span><div class="txt"><b>6) حجز الموعد</b><span>بلّغ العميل: استنى اتصال خلال 3 إلى 5 أيام لتحديد موعد الزيارة.</span></div></li>
+        <li data-step><span class="num">⏱️</span><div class="txt"><b>7) مدة تنفيذ الزيارة</b><span>بلّغ العميل بالمدة حسب المحافظة (الجدول تحت 👇).</span></div></li>
+      </ul>
+      <h4>🚚 مدة تنفيذ الزيارة</h4>
+      <table class="dur-table">
+        <tr><th>📍 المحافظة</th><th>⏳ المدة</th></tr>
+        <tr><td>🏙️ القاهرة – الجيزة – القليوبية – الإسكندرية</td><td>خلال 48 ساعة من جدولة الزيارة</td></tr>
+        <tr><td>🗺️ باقي المحافظات</td><td>من 3 إلى 5 أيام</td></tr>
+      </table>
+      <div class="quote" style="border-color:var(--orange);background:#fff6ec;margin-top:10px">🗣️ قول للعميل: "الفني هيتواصل مع حضرتك لتنسيق الموعد قبل ما يتحرك."</div>
+    </div>
+
+    <!-- Panel 4 -->
+    <div class="panel" id="t4">
+      <h4>📞 4. مكالمة متابعة بلاغ صيانة</h4>
+      <ul class="step-check" id="followSteps">
+        <li data-step><span class="num">🔍</span><div class="txt"><b>1) مراجعة البيانات</b><span>الاسم الثلاثي (عدّله لو ناقص) – الأرقام (وأضف رقم إضافي) – العنوان بالكامل.</span></div></li>
+        <li data-step><span class="num">🧾</span><div class="txt"><b>2) إنشاء Un Sales</b><span>اعمل Un Sales، واختار منتج العميل والاستفسار اللي سأل عنه.</span></div></li>
+        <li data-step><span class="num">📊</span><div class="txt"><b>3) موقف البلاغ</b><span>ادخل على البلاغ، اقرأ موقفه كامل، وبلّغ العميل بيه.</span></div></li>
+        <li data-step><span class="num">✍️</span><div class="txt"><b>4) تسجيل الملاحظة</b><span>سجّل ملاحظة العميل في النوت على الريبير.</span></div></li>
+        <li data-step><span class="num">👔</span><div class="txt"><b>5) طلب مسئول</b><span>لو العميل طلب مسئول ➜ ارجع لـ أ. علي عادل أو أ. سارة سيد.</span></div></li>
+        <li data-step><span class="num">📧</span><div class="txt"><b>6) التصعيد بالميل</b><span>صعّد الموقف بالميل لو فيه تأخير أو العميل طلب استعجال الإجراءات 🚨</span></div></li>
+      </ul>
+    </div>
+
+    <!-- Panel 5 -->
+    <div class="panel" id="t5">
+      <h4>📋 تعليمات وقواعد التعامل مع العميل</h4>
+      <div class="field"><span class="ic">😊</span><div><b>الهدوء والاحترام</b><span>التزم بالهدوء والتعامل الجيد مع العميل.</span></div></div>
+      <div class="field"><span class="ic">🤝</span><div><b>الرغبة في المساعدة</b><span>اظهر اهتمامك بحل مشكلة العميل.</span></div></div>
+      <div class="field"><span class="ic">📈</span><div><b>التصعيد</b><span>صعّد طلبات العميل ومتسيبهاش من غير متابعة.</span></div></div>
+      <div class="field"><span class="ic">⏸️</span><div><b>الانتظار (Hold)</b><span>لازم ترجع للعميل خلال دقيقتين مش أكتر ⏱️</span></div></div>
+      <div class="field"><span class="ic">🔐</span><div><b>سرية البيانات</b><span>لو الرقم غير مسجل، العميل هو اللي يبلغ بياناته.</span></div></div>
+
+      <h4>🙏 5. في نهاية كل المكالمات</h4>
+      <div class="quote">"في أي استفسار آخر أقدر أوضحه لحضرتك؟"</div>
+      <div class="quote">"شكرًا لاتصال حضرتك بيونيون اير."</div>
+      <div class="quote" style="border-color:var(--teal);background:#e9fbf2">✅ اتأكد إنك سجّلت كل حاجة قبل ما تقفل المكالمة 📝</div>
+    </div>
+
+  </div>
+</aside>
+
+<!-- Main App -->
+<div class="app">
+
+  <!-- Hero -->
+  <header class="hero">
+    <span class="badge">تدريب تفاعلي</span>
+    <h1>رحلة مكالمة في يونيون اير</h1>
+    <p>اتعلم إزاي تستقبل العميل، تسمع مشكلته، تحلها صح، وتقفل المكالمة باحترافية — خطوة بخطوة مع أمثلة حقيقية وأخطاء شائعة.</p>
+  </header>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="avatar" id="face">😠</div>
+    <div class="mood-wrap">
+      <div class="mood-label" id="mood">مزاج العميل: مضايق</div>
+      <div class="mood-track"><i id="fill" style="width:0%"></i></div>
+    </div>
+    <div class="score" id="pts">0/100</div>
+  </div>
+
+  <!-- Steps rail -->
+  <div class="rail" id="rail" role="tablist" aria-label="خطوات الرحلة"></div>
+
+  <!-- Scene -->
+  <main id="scene" aria-live="polite"></main>
+
+  <!-- Nav -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev">← السابق</button>
+    <button class="nav-btn primary" id="next">التالي →</button>
+  </div>
+
 </div>
-<div class="card"><h2>📝 المطلوب مراجعته في الحالتين</h2>
-<label class="chk"><input type="checkbox"><span class="e">👤</span><div><b>الاسم الثلاثي</b><span class="d">راجع الاسم. لو ثنائي ➜ عدّله واستكمله.</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">📞</span><div><b>أرقام الهاتف</b><span class="d">لو فيه رقم واحد ➜ اطلب رقم إضافي. لو العميل طلب تعديل أي رقم ➜ عدّله.</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">🏠</span><div><b>العنوان بالكامل</b><span class="d">المحافظة ◀ المدينة ◀ العنوان بالتفصيل. لو ناقص ➜ استكمله مع العميل أو عدّله لو طلب.</span></div></label>
-<button class="reset" onclick="resetChecks(this)">🔄 مسح العلامات</button></div>
-</section>
 
-<section id="t3">
-<div class="card"><h2>🛠️ 3. مكالمة حجز بلاغ صيانة</h2><p>اتبع الخطوات بالترتيب ✅ (اضغط على الخطوة لما تخلصها):</p>
-<label class="chk"><input type="checkbox"><span class="e">🔍</span><div><b>1) التأكد من البيانات</b><span class="d">راجع بيانات العميل بالكامل (الاسم – الأرقام – العنوان).</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">🎫</span><div><b>2) حجز البلاغ</b><span class="d">افتح بلاغ على الريبير (Repair).</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">⚠️</span><div><b>3) تسجيل العطل</b><span class="d">اكتب العطل زي ما العميل قاله.</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">🔗</span><div><b>4) ربط السيريال</b><span class="d">لو مع العميل سيريال وهو غير مفعّل على بياناته ➜ اربطه.</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">🛡️</span><div><b>5) الضمان والرسوم</b><span class="d">اتأكد من موقف الجهاز من الضمان، وبلّغ العميل برسوم الزيارة لو موقفه يستدعي ذلك 💰</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">📅</span><div><b>6) حجز الموعد</b><span class="d">بلّغ العميل: استنى اتصال خلال 3 إلى 5 أيام لتحديد موعد الزيارة.</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">⏱️</span><div><b>7) مدة تنفيذ الزيارة</b><span class="d">بلّغ العميل بالمدة حسب المحافظة (الجدول تحت 👇).</span></div></label>
-<button class="reset" onclick="resetChecks(this)">🔄 مسح العلامات</button></div>
-
-<div class="card"><h2>🚚 مدة تنفيذ الزيارة</h2>
-<div class="tbl"><table><tr><th>📍 المحافظة</th><th>⏳ المدة</th></tr>
-<tr><td>🏙️ القاهرة – الجيزة – القليوبية – الإسكندرية</td><td><b>خلال 48 ساعة</b> من جدولة الزيارة</td></tr>
-<tr><td>🗺️ باقي المحافظات</td><td><b>من 3 إلى 5 أيام</b></td></tr></table></div>
-<div class="say">🗣️ قول للعميل: "الفني هيتواصل مع حضرتك لتنسيق الموعد قبل ما يتحرك."</div></div>
-</section>
-
-<section id="t4">
-<div class="card"><h2>📞 4. مكالمة متابعة بلاغ صيانة</h2>
-<label class="chk"><input type="checkbox"><span class="e">🔍</span><div><b>1) مراجعة البيانات</b><span class="d">الاسم الثلاثي (عدّله لو ناقص) – الأرقام (وأضف رقم إضافي) – العنوان بالكامل.</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">🧾</span><div><b>2) إنشاء Un Sales</b><span class="d">اعمل Un Sales، واختار منتج العميل والاستفسار اللي سأل عنه.</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">📊</span><div><b>3) موقف البلاغ</b><span class="d">ادخل على البلاغ، اقرأ موقفه كامل، وبلّغ العميل بيه.</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">✍️</span><div><b>4) تسجيل الملاحظة</b><span class="d">سجّل ملاحظة العميل في النوت على الريبير.</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">👔</span><div><b>5) طلب مسئول</b><span class="d">لو العميل طلب مسئول ➜ ارجع لـ <b>أ. علي عادل</b> أو <b>أ. سارة سيد</b>.</span></div></label>
-<label class="chk"><input type="checkbox"><span class="e">📧</span><div><b>6) التصعيد بالميل</b><span class="d">صعّد الموقف بالميل لو فيه تأخير أو العميل طلب استعجال الإجراءات 🚨</span></div></label>
-<button class="reset" onclick="resetChecks(this)">🔄 مسح العلامات</button></div>
-</section>
-
-<section id="t5">
-<div class="card"><h2>📋 تعليمات وقواعد التعامل مع العميل</h2>
-<div class="ok">😊 <b>الهدوء والاحترام:</b> التزم بالهدوء والتعامل الجيد مع العميل.</div>
-<div class="ok">🤝 <b>الرغبة في المساعدة:</b> اظهر اهتمامك بحل مشكلة العميل.</div>
-<div class="ok">📈 <b>التصعيد:</b> صعّد طلبات العميل ومتسيبهاش من غير متابعة.</div>
-<div class="warn">⏸️ <b>الانتظار (Hold):</b> لازم ترجع للعميل <b>خلال دقيقتين مش أكتر</b> ⏱️</div>
-<div class="warn">🔐 <b>سرية البيانات:</b> لو الرقم غير مسجل، العميل هو اللي يبلغ بياناته.</div></div>
-</section>
-
-<section id="t6">
-<div class="card"><h2>🙏 5. في نهاية كل المكالمات</h2>
-<div class="say">"في أي استفسار آخر أقدر أوضحه لحضرتك؟"</div>
-<div class="say">"شكرًا لاتصال حضرتك بيونيون اير."</div>
-<div class="ok">✅ اتأكد إنك سجّلت كل حاجة قبل ما تقفل المكالمة 📝</div></div>
-</section>
-
-</main>
-<div class="credit">Designed &amp; Created by Ali Adel</div>
 <script>
-var btns=document.querySelectorAll('#nav button');
-btns.forEach(function(b){b.onclick=function(){
-btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
-document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.t)});
-window.scrollTo(0,0)}});
-function resetChecks(el){el.closest('.card').querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=false})}
+/* ================= DATA ================= */
+const S=[
+['📞 مكالمة من أول «صباح الخير» لحد القفلة','😠','مضايق','#ff6b4a',0,'السخان عطلان من يومين، حد هيرد عليا؟','','',[],[]],
+['1. الافتتاحية وتاريخ العميل ☎️','😠','مستني','#ff8a4c',13,'ألو؟','(رد في الثانية 8) أيوه يا فندم؟','صباح الخير، يونيون اير، (اسم الموظف) مع حضرتك.',[['الرد في الوقت (3 ثواني)',5],['جملة افتتاحية كاملة وواضحة',5,0,'«صباح الخير، يونيون اير، (اسم الموظف) مع حضرتك»'],['مراجعة تاريخ العميل على أودو',3,0,'شوف الرقم مسجل ولا لأ، والبلاغات السابقة']],['رد متأخر','افتتاحية ناقصة أو مش واضحة']],
+['2. لو متصل من رقمه المسجل ✅','🙂','متعاون','#ffad42',13,'أنا أحمد، عندي مشكلة في السخان.','تمام يا أستاذ أحمد، البيانات عندي.','هراجع مع حضرتك البيانات: الاسم الثلاثي، وأرقام التليفون، والعنوان بالكامل.',[['الاسم الثلاثي',null,0,'أراجعه، ولو مش كامل أكمله'],['أرقام التليفون',null,0,'أراجعها كلها، ولو رقم واحد أطلب رقم تاني'],['العنوان بالكامل',null,0,'المحافظة - المدينة - الشارع ومتفرع من إيه - رقم العقار - الدور - الشقة - علامة مميزة'],['لو فيه حاجة ناقصة أو غلط',null,0,'أعدّلها وأكمّلها']],['عنوان ناقص','من غير رقم إضافي']],
+['لو من رقم مش مسجل 🔒','🤨','بيسأل','#f4a6c0',13,'بياناتي متسجلة عندكم على رقم تاني.','أيوه، حضرتك أحمد وعنوانك كذا، صح؟','علشان سرية بيانات العملاء، ممكن حضرتك تقولي الاسم والعنوان؟',[['العميل هو اللي يقول البيانات',null,1,'الاسم والعنوان من العميل، ومقولوش أنا'],['رقم المتصل',null,0,'أسأل العميل قبل ما أسجله']],['قراءة بيانات العميل لرقم مختلف','تسجيل الرقم من غير ما نسأل']],
+['3. اسمع وأعد الصياغة 👂','😤','بيشرح','#ffd23f',23,'السخان بيسرب ميه، وعايز أغير الحلة.','تمام، هسجل عطل تلاجة.','يا فندم، يعني حضرتك بتشتكي من تسريب ميه في السخان ومحتاج تغيير الحلة. في أي أعطال أخرى؟',[['إنصات وتعاطف',5],['إعادة صياغة المشكلة',5,0,'«يا فندم، يعني حضرتك بتشتكي من (كذا وكذا) في الجهاز، في أي أعطال أخرى؟»']],['مقاطعة العميل','تسجيل منتج غير المطلوب']],
+['4. معلومة صح 🛠️','😐','مستني الحل','#a8dd6c',54,'الفني هييجي إمتى؟ وهدفع كام؟','يوم الأحد إن شاء الله، ومفيش رسوم.','ممكن أستأذن حضرتك دقيقتين على الانتظار أتأكد من الضمان والرسوم ومدة الزيارة لمنطقتك؟',[['الإلمام بالمنتجات',5,1],['تشخيص العطل خطوة خطوة',5,1],['معلومة دقيقة',5,1,'الضمان مع ربط السريال بعد المراجعة مع العميل، والرسوم ومدة الزيارة حسب المحافظة'],['التحويل للقسم الصح',5,1,'لو العميل مصرّ على التحويل، امشي على خطوات «طلب المدير»'],['استخدام قاعدة المعرفة',3,1],['سياسات ما بعد البيع',3,1],['حل من أول مكالمة',5]],['مدة زيارة غلط للمحافظة','حالة ضمان غلط','رسوم ما اتقالتش']],
+['5. الانتظار والهدوء ⏱️','🤬','متعصب','#ff9c85',67,'إنتوا سايبني مستني! أنا عايز المدير!','تمام يا فندم، أي استفسار تاني؟','بعتذر لحضرتك على الانتظار وشكراً لصبرك. هسجل شكوى حضرتك بالتفصيل وأصعّدها.',[['انتظار صحيح',1,0,'أحط العميل على الانتظار دقيقتين، ولو هنطوّل لازم نرجع للعميل ونجدد الانتظار'],['أدب واحترافية',5,1],['هدوء وصبر',5,1],['كلام مفهوم',1],['وقت مكالمة مناسب',1]],['انتظار طويل من غير متابعة','أخذ الكلام بشكل شخصي','تهديد بحماية المستهلك من غير تصعيد']],
+['🔴 العميل يريد التحدث إلى مدير','😠','مصرّ','#ff8a80',67,'أنا عايز أكلم المدير!','مفيش مدير دلوقتي يا فندم.','(اسم المسئول) هيكلم حضرتك على مدار اليوم.',[['1. خلال اليوم',null,1,'«(اسم المسئول) هيكلم حضرتك على مدار اليوم». الاسم حسب القسم اللي هتحوّل له، لأنه بيدي مصداقية'],['2. لو رفض: خلال ساعة',null,1,'«هيكون فيه اتصال بحضرتك خلال ساعة»، وأكّد عليه'],['3. لو فضل رافض',null,1,'حوّله'],['لازم تعمل Activity 📌',null,1,'«العميل يريد التحدث إلى مدير»']],['طلب مدير اتكرر من غير تحويل','العميل اتقاله ينتظر اتصال وبس']],
+['6. القفلة 👋','😄','راضي','#5fd39a',92,'تمام، فهمت.','تمام، مع السلامة. (تك) 📵','ألخص لحضرتك اللي اتفقنا عليه… في أي استفسار تاني؟ شكراً لاتصال حضرتك بيونيون اير.',[['التأكد من فهم الحل',5],['السؤال عن استفسار آخر',5],['إنهاء صحيح',5,0,'«شكراً لاتصال حضرتك بيونيون اير»'],['رضا العميل',5],['لا شكوى ولا تصعيد',5]],['نسيان «في استفسار تاني؟»','إنهاء من غير تلخيص']],
+['7. بعد المكالمة 📝','🤩','مبسوط','#4cc9f0',100,'أنا بتابع على البلاغ بتاعي، مش حجز جديد.','هعمل لحضرتك حجز جديد.','هتابع مع حضرتك البلاغ الحالي.',[['تسجيل المكالمة على الـ CRM',5,0,'Note بالعطل والرسوم واللي تم'],['المتابعة وتحديث البلاغ',3],['لازم نعمل un sales',null,1,'لكل مكالمة متابعة، مش حجز'],['من غيرها الكوالتي 0% ⚠️',null,1]],['من غير Note','الرسوم مش في الـ Description']],
+['قبل ما تدوس «إنهاء» ✅','✅','تمام','#c9b6ff',100,'ها، نسيت حاجة؟','','',[['الاسم والأرقام والعنوان اتراجعوا؟'],['أعدت الصياغة وسألت عن أعطال أخرى؟'],['السريال تم طلبه من العميل واتراجع وربطناه، والمدة والرسوم والضمان اتقالوا صح؟'],['سألت عن استفسار تاني؟'],['النوت اتكتبت؟'],['مكالمة متابعة؟ عملت un sales؟',null,1]],[]]];
+
+const mood=k=>[1,1,3,2,1,2,0,1,4,4,4,4,4][k];
+
+function person(m,agent){
+  const mouth=['M38 70Q50 56 62 70','M39 68Q50 60 61 68','M40 66H60','M39 63Q50 72 61 63','M36 61Q50 80 64 61'][agent?3:m];
+  const brow=!agent&&m<2?'M32 36L45 43M68 36L55 43':'M33 38H45M55 38H67';
+  return `<svg viewBox="0 0 100 130" role="img" aria-label="${agent?'الموظف':'العميل'}" style="width:56px;flex:none"><path d="M10 130Q12 88 50 88T90 130Z" fill="${agent?'#0a7ea4':'#e0567a'}" stroke="#14213d" stroke-width="3"/><circle cx="50" cy="52" r="36" fill="${!agent&&!m?'#ff9c85':'#f6c9a0'}" stroke="#14213d" stroke-width="3"/><path d="M15 46Q20 8 50 12T85 46Q66 24 15 46Z" fill="#3b2a22"/><g stroke="#14213d" stroke-width="3" fill="none" stroke-linecap="round"><path d="${brow}"/><path d="${mouth}"/></g><circle cx="40" cy="49" r="3.5"/><circle cx="60" cy="49" r="3.5"/>${agent?'<path d="M13 52Q14 4 50 8T87 52M87 58Q86 76 62 73" fill="none" stroke="#14213d" stroke-width="5"/><rect x="7" y="45" width="12" height="20" rx="5"/><rect x="81" y="45" width="12" height="20" rx="5"/>':''}</svg>`;
+}
+
+const TABLE=`<div class="table-wrap"><table><tr><th>البند</th><th>مثال / المعنى</th><th>الدرجة</th></tr><tr><th colspan="3">1. بداية المكالمة</th></tr><tr><td>رد بسرعة</td><td>خلال المدة المحددة (مثلاً 3 ثواني)</td><td>5</td></tr><tr><td>رحّب وعرّف بنفسك</td><td>صباح الخير، يونيون اير، (اسم الموظف) مع حضرتك</td><td>5</td></tr><tr><td>راجع تاريخ العميل على أودو</td><td>هل اشتكى قبل كده؟ عنده بلاغ مفتوح؟</td><td>3</td></tr><tr><th colspan="3">2. فهم المشكلة</th></tr><tr><td>اسمع من غير مقاطعة وتعاطف</td><td>أنا مقدّر إن ده مضايق حضرتك</td><td>5</td></tr><tr><td>أعد المشكلة بكلامك</td><td>يا فندم، يعني حضرتك بتشتكي من (كذا وكذا) في الجهاز، في أي أعطال أخرى؟</td><td>5</td></tr><tr><th colspan="3">3. الحل</th></tr><tr class="critical"><td>🔴 اعرف منتجاتك</td><td>الأنواع والمواصفات والمميزات</td><td>5</td></tr><tr class="critical"><td>🔴 شخّص العطل خطوة خطوة</td><td>اسأل وجرّب مع العميل بالترتيب</td><td>5</td></tr><tr class="critical"><td>🔴 قول معلومة صح</td><td>الأماكن والأسعار والمواعيد والطلبات، والضمان مع ربط السريال بعد المراجعة مع العميل، والرسوم ومدة الزيارة حسب المحافظة</td><td>5</td></tr><tr class="critical"><td>🔴 حوّل للقسم الصح</td><td>لما المشكلة تحتاج تحويل</td><td>5</td></tr><tr class="critical"><td>🔴 استخدم قاعدة المعرفة</td><td>دوّر فيها بسرعة بدل التخمين</td><td>3</td></tr><tr class="critical"><td>🔴 التزم بسياسات ما بعد البيع</td><td>الضمان والصيانة وغيرها</td><td>3</td></tr><tr><td>حل من أول مكالمة</td><td>لو ينفع، متخليش العميل يتصل تاني</td><td>5</td></tr><tr><th colspan="3">4. أثناء المكالمة</th></tr><tr class="critical"><td>🔴 خليك مهذب ومحترف</td><td>من أول المكالمة لآخرها</td><td>5</td></tr><tr class="critical"><td>🔴 خليك هادي وصبور</td><td>حتى لو العميل متعصب</td><td>5</td></tr><tr><td>اتكلم ببساطة</td><td>من غير عامية زيادة أو مصطلحات من غير شرح</td><td>1</td></tr><tr><td>استأذن قبل الانتظار</td><td>دقيقتين، ولو هنطوّل نرجع للعميل ونجدد الانتظار</td><td>1</td></tr><tr><td>متطوّلش من غير داعي</td><td>ومتستعجلش العميل كمان</td><td>1</td></tr><tr><th colspan="3">5. قفل المكالمة</th></tr><tr><td>اتأكد إنه فهم الحل</td><td>تحب أراجع مع حضرتك الخطوات؟</td><td>5</td></tr><tr><td>اسأل لو محتاج حاجة تانية</td><td>في أي حاجة تانية أقدر أساعد فيها؟</td><td>5</td></tr><tr><td>اقفل المكالمة صح</td><td>شكراً لاتصال حضرتك بيونيون اير</td><td>5</td></tr><tr><td>العميل راضي عن الحل</td><td>الحل ده مناسب لحضرتك؟</td><td>5</td></tr><tr><td>مفيش شكوى أو طلب تصعيد بعدها</td><td>نتيجة الشغل الصح في المكالمة</td><td>5</td></tr><tr><th colspan="3">6. بعد المكالمة</th></tr><tr><td>سجّل المكالمة على الـ CRM</td><td>المشكلة واللي اتعمل والخطوة الجاية</td><td>5</td></tr><tr><td>كمّل المطلوب</td><td>ابعت رسالة المتابعة وحدّث حالة البلاغ</td><td>3</td></tr></table></div>`;
+S.push(['📋 تشيك ليست الكوالتي (100 درجة)','📋','مركّز','#bde0fe',100,'دي الدرجات بند بند، و🔴 يعني نقطة حرجة.','','',[],[],1]);
+S[S.length-1][0]='📋 تشيك ليست الكوالتي (100 درجة) — 1 من 2';
+S.push([...S[S.length-1]]);
+S[S.length-1][0]='📋 تشيك ليست الكوالتي (100 درجة) — 2 من 2';
+S[S.length-1][10]=2;
+
+/* ================= STATE ================= */
+const $=id=>document.getElementById(id);
+let i=0,ok=false;
+
+/* ================= RAIL ================= */
+function renderRail(){
+  const rail=$('rail');rail.innerHTML='';
+  S.forEach((s,k)=>{
+    const b=document.createElement('button');
+    b.className=(k===i?'active':'')+(k<i?' done':'');
+    b.innerHTML=`<span class="dot"></span>${k+1}`;
+    b.title=s[0];
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-selected',k===i);
+    b.onclick=()=>go(k);
+    rail.appendChild(b);
+  });
+  const active=rail.querySelector('.active');
+}
+
+/* ================= SCENE ================= */
+function show(){
+  const[t,f,md,col,p,q,bad,good,items,errs]=S[i];
+  document.body.style.background=col;
+  $('face').textContent=f;
+  $('mood').textContent='مزاج العميل: '+md;
+  $('fill').style.width=p+'%';
+  $('pts').textContent=p+'/100';
+
+  let h=`<h2>${t}</h2>`;
+  h+=`<div class="chat">`;
+  h+=`<div class="msg customer">${person(mood(i),0)}<div><div class="who">العميل</div><div class="bubble">${q}</div></div></div>`;
+  if(bad){
+    h+=`<div class="msg agent">${person(1,1)}<div><div class="who">الموظف — ❌ غلط</div><div class="bubble wrong">${bad}</div></div></div>`;
+    if(ok){
+      h+=`<div class="msg agent">${person(1,1)}<div><div class="who">الموظف — ✅ الصح</div><div class="bubble right">${good}</div></div></div>`;
+    }
+  }else if(!i){
+    h+=`<div class="msg agent">${person(1,1)}<div><div class="who">الموظف</div><div class="bubble right">كل الأخطاء اللي جاية حصلت في مكالمات حقيقية. مش هنقول مين، هنقول إزاي متتكررش.</div></div></div>`;
+  }
+  h+=`</div>`;
+
+  if(bad && !ok){
+    h+=`<button class="reveal" id="revealBtn">👁️ طب والصح إيه؟</button>`;
+  }
+
+  if(items.length){
+    h+=`<div class="criteria">`+items.map(x=>`
+      <div class="crit ${x[2]?'critical':''}">
+        <div class="txt">${x[2]?'🔴 ':''}${x[0]}${x[3]?`<span class="note">✅ ${x[3]}</span>`:''}</div>
+        <div class="pts">${x[1]||'—'}</div>
+      </div>`).join('')+`</div>`;
+  }
+
+  if(errs.length){
+    h+=`<div class="callout err"><strong>⚠️ حصلت عندنا فعلاً:</strong><ul>${errs.map(e=>`<li>${e}</li>`).join('')}</ul></div>`;
+  }
+
+  if(S[i][10])h+=TABLE;
+
+  $('scene').innerHTML=`<div id="fit">${h}</div>`;
+  groupTable();
+  const rb=$('revealBtn');if(rb)rb.onclick=()=>{ok=true;show();};
+
+  $('prev').disabled=!i;
+  $('next').disabled=i===S.length-1;
+  renderRail();
+  fit();
+}
+
+function go(k){if(k<0||k>=S.length)return;i=k;ok=false;show();}
+$('next').onclick=()=>go(i+1);
+$('prev').onclick=()=>go(i-1);
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowLeft')go(i+1);
+  if(e.key==='ArrowRight')go(i-1);
+});
+
+/* ================= SIDEBAR ================= */
+const sidebar=$('sidebar'),overlay=$('overlay'),openBtn=$('openSide'),closeBtn=$('closeSide'),expandBtn=$('expandSide');
+function openSide(){sidebar.classList.add('open');overlay.classList.add('show');sidebar.setAttribute('aria-hidden','false');openBtn.setAttribute('aria-expanded','true');}
+function closeSide(){sidebar.classList.remove('open');overlay.classList.remove('show');sidebar.setAttribute('aria-hidden','true');openBtn.setAttribute('aria-expanded','false');}
+openBtn.onclick=openSide;
+closeBtn.onclick=closeSide;
+overlay.onclick=closeSide;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSide();});
+
+/* Expand toggle */
+function toggleExpand(){
+  const on=sidebar.classList.toggle('expanded');
+  expandBtn.textContent=on?'⛌':'⛶';
+  expandBtn.setAttribute('aria-label',on?'تصغير النافذة':'تكبير النافذة');
+  try{localStorage.setItem('ua_side_expanded',on?'1':'0');}catch(e){}
+}
+expandBtn.onclick=toggleExpand;
+try{
+  if(localStorage.getItem('ua_side_expanded')==='1'){
+    sidebar.classList.add('expanded');
+    expandBtn.textContent='⛌';
+  }
+}catch(e){}
+
+/* Tabs */
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  };
+});
+
+/* Step check toggles */
+document.querySelectorAll('#sideSteps li, #followSteps li').forEach(li=>{
+  li.addEventListener('click',()=>li.classList.toggle('done'));
+});
+
+
+/* ===== ملاءمة الصفحة للشاشة ===== */
+function fit(){
+  const box=$('scene'),el=$('fit');if(!el)return;
+  let lo=.3,hi=1.8;
+  const set=z=>{el.style.width=box.clientWidth/z+'px';el.style.transform=`scale(${z})`;};
+  for(let n=0;n<14;n++){const z=(lo+hi)/2;set(z);
+    (el.offsetHeight*z<=box.clientHeight&&el.scrollWidth<=el.clientWidth+1)?lo=z:hi=z;}
+  set(lo);
+}
+function groupTable(){
+  const w=document.querySelector('#fit .table-wrap');if(!w)return;
+  let h='';
+  [...w.querySelectorAll('tr')].slice(1).forEach(r=>{
+    const c=r.children;
+    if(c.length===1)h+=(h?'</section>':'')+`<section><h3>${c[0].textContent}</h3>`;
+    else h+=`<div class="${r.className}"><span>${c[0].textContent}<small>${c[1].textContent}</small></span><b>${c[2].textContent}</b></div>`;
+  });
+  const part=(h+'</section>').match(/<section>.*?<\/section>/gs).slice(...(S[i][10]===1?[0,3]:[3]));
+  w.outerHTML=`<div class="qa">${part.join('')}</div>`;
+}
+addEventListener('resize',fit);
+document.fonts?.ready.then(fit);
+
+/* ================= INIT ================= */
+show();
 </script>
 </body>
 </html>
